@@ -20,6 +20,8 @@ same uniqueness problem. None closes the unrestricted question.
 
 - The [line-exterior matching criterion](octagon/line_exterior.md) tests whether a single inward line forces a grid. A second octagon would require a perfect matching of 768 unmarked pairs at every root. Its incidence matrix must also have the [exact rank drop of 692](octagon/line_exterior_rank.md). The [leaf-split verifier](octagon/line_exterior_split.py) proves that a single root with the Ree–Tits folded matrix forces the classical exterior. In Ree–Tits all 768 candidate pairs create grids, 48 apiece. A [sharp re-pairing construction](octagon/root_grid_switch.md) removes all doubled triples at one root at the cost of 8,192 fourteen-cycles.
 
+- [Two root lines through one point](octagon/line_exterior_pencil.md) determine 512 leaf splits at each root. These splits add exactly 508 to the folded rank. This excludes 1,024 simultaneous trades per tested root pair that pass the full rank drop at both roots. The [three-column recognition theorem](octagon/line_exterior_erasures.md) identifies Ree–Tits whenever one folded matrix agrees with the classical matrix after deleting at most three columns from each.
+
 - At collinear roots, outer components of sizes $256i,256j$ intersect in exactly
   $32ij$ points. All three component labels on a random opposite line are
   independent. [Collinear component counts](octagon/collinear_components.md)

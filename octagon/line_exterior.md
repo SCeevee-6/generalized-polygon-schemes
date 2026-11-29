@@ -295,3 +295,8 @@ verifier replays every clause addition by reverse unit propagation with
 a second backend and requires a final empty clause.
 
     python octagon/line_exterior_split.py --cnf blocked.cnf --proof blocked.drat
+
+The [adjacent-root calculation](line_exterior_pencil.md) recovers two
+sectors of the leaf split from two folded matrices. The
+[three-column recognition theorem](line_exterior_erasures.md) allows
+three arbitrary columns to be missing from a single classical support.

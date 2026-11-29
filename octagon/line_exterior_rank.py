@@ -59,6 +59,23 @@ def check_splittings(fine, folded, sib, pd):
     return len(pivots)
 
 
+def folded_kernel_basis(pd, depth, sector, sib):
+    # Five independent integer kernel vectors certify the other direction for
+    # the 768-column matrix. The universal rank drop then gives the first rank.
+    basis = []
+    for i in (0, 1):
+        basis.append((sector[sib[:, 0]] == i).astype(int) - (sector[sib[:, 0]] == 2))
+    for i in range(3):
+        use = np.flatnonzero((depth == 3) & (sector != i))
+        count, labels = connected_components(csr_matrix(pd[np.ix_(use, use)] == 1))
+        assert count == 2
+        value = np.zeros(len(pd), dtype=int)
+        value[use] = (1-2*labels) * np.where(sector[use] == (i+1) % 3, 1, -1)
+        assert np.array_equal(value[sib[:, 0]], value[sib[:, 1]])
+        basis.append(value[sib[:, 0]])
+    return np.array(basis)
+
+
 def main():
     pd, lines = octagon(np.load(ROOT / "data/generators.npy"))
     depth = pd[lines[0]].min(axis=0)
@@ -85,20 +102,7 @@ def main():
         ranks.append(rank_mod(matrix))
     assert ranks == [1455, 763, 190]
 
-    # Five independent integer kernel vectors certify the other direction for
-    # the 768-column matrix. The universal rank drop then gives the first rank.
-    basis = []
-    for i in (0, 1):
-        basis.append((sector[sib[:, 0]] == i).astype(int) - (sector[sib[:, 0]] == 2))
-    for i in range(3):
-        use = np.flatnonzero((depth == 3) & (sector != i))
-        count, labels = connected_components(csr_matrix(pd[np.ix_(use, use)] == 1))
-        assert count == 2
-        value = np.zeros(len(pd), dtype=int)
-        value[use] = (1-2*labels) * np.where(sector[use] == (i+1) % 3, 1, -1)
-        assert np.array_equal(value[sib[:, 0]], value[sib[:, 1]])
-        basis.append(value[sib[:, 0]])
-    basis = np.array(basis)
+    basis = folded_kernel_basis(pd, depth, sector, sib)
     assert rank_mod(basis) == 5 and not basis[:, sibling_id[outer]].sum(axis=2).any()
     assert check_splittings(matrices[0], matrices[1], sib, pd) == 1455
     print("all 768 eight-line supports have modular restriction rank 6")

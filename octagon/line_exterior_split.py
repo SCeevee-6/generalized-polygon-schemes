@@ -10,22 +10,31 @@ from pysat.solvers import Cadical195, Glucose4
 from line_exterior_rank import ROOT, octagon
 
 
-def classical_support():
-    distances, lines = octagon(np.load(ROOT / "data/generators.npy"))
-    depth = distances[lines[0]].min(axis=0)
+def folded_layers(distances, lines, root):
+    depth = distances[lines[root]].min(axis=0)
     heights = np.sort(depth[lines], axis=1)
-    exterior = lines[(heights == 3).all(axis=1)]
-    inward = lines[(heights == [2, 3, 3]).all(axis=1)]
-    owner, side = {}, {}
-    for column, line in enumerate(inward):
-        for bit, point in enumerate(line[depth[line] == 3]):
-            owner[point], side[point] = column, bit
+    outer = np.flatnonzero((heights == 3).all(axis=1))
+    inward = np.flatnonzero((heights == [2, 3, 3]).all(axis=1))
+    children = lines[inward]
+    siblings = children[depth[children] == 3].reshape(-1, 2)
+    return outer, inward, siblings
+
+
+def support_tables(exterior, siblings):
+    owner = {p: column for column, pair in enumerate(siblings) for p in pair}
+    side = {p: bit for pair in siblings for bit, p in enumerate(pair)}
     rows = [tuple(owner[p] for p in line) for line in exterior]
-    supports = [dict() for _ in inward]
+    supports = [dict() for _ in siblings]
     for row, line in enumerate(exterior):
         for p in line:
             supports[owner[p]][row] = side[p]
     return rows, supports
+
+
+def classical_support():
+    distances, lines = octagon(np.load(ROOT / "data/generators.npy"))
+    outer, _, siblings = folded_layers(distances, lines, 0)
+    return support_tables(lines[outer], siblings)
 
 
 def cycles(rows, supports, length):
@@ -60,24 +69,37 @@ def cycles(rows, supports, length):
                 yield turns
 
 
-def split_formula():
-    rows, supports = classical_support()
+def cycle_formula(supports, eights, tens, omitted=()):
+    """Block the known split on the surviving columns using their cycles."""
+    omitted = set(omitted)
     mates = [set() for _ in supports]
-    for cycle in cycles(rows, supports, 8):
+    for cycle in eights:
         for g, a, b in cycle:
             mates[g].add(tuple(sorted((a, b))))
 
     clauses, known = [], {}
     change = {}
     for g, pairs in enumerate(mates):
-        assert len(pairs) == 4 and {r for pair in pairs for r in pair} == supports[g].keys()
+        if g in omitted:
+            continue
         labels = {}
         orient = supports[g][min(supports[g])]
         for a, b in sorted(pairs):
+            assert a not in labels and b not in labels
             var = len(known) + 1
             labels[a], labels[b] = var, -var
             known[var] = supports[g][a] ^ orient
             assert supports[g][b] != supports[g][a]
+        if len(labels) < 8:
+            # An erasure can destroy both eight-cycles witnessing a pair.
+            # Leave each unmatched bit free and explicitly require four of each.
+            assert omitted
+            for a in sorted(supports[g].keys() - labels.keys()):
+                var = len(known) + 1
+                labels[a] = var
+                known[var] = supports[g][a] ^ orient
+            for five in combinations(labels.values(), 5):
+                clauses.extend([list(five), [-v for v in five]])
         clauses.append([-labels[min(labels)]])
         # A switch is already forced on each mate pair. The other turns
         # are XORs of the same four bits, up to sign.
@@ -98,16 +120,23 @@ def split_formula():
 
     triples = set()
     count = 0
-    for cycle in cycles(rows, supports, 10):
+    for cycle in tens:
         count += 1
         turns = [change[g, min(a, b), max(a, b)] for g, a, b in cycle]
         for triple in combinations(turns, 3):
             if None not in triple:
                 triples.add(tuple(sorted(triple)))
-    assert count == 49152 and len(triples) == 380928
     clauses.extend(sorted(triples))
     assert all(any(known[abs(x)] == (x > 0) for x in clause) for clause in clauses)
     clauses.append([-x if value else x for x, value in known.items()])
+    return clauses, count, len(triples)
+
+
+def split_formula():
+    rows, supports = classical_support()
+    clauses, count, distinct = cycle_formula(
+        supports, cycles(rows, supports, 8), cycles(rows, supports, 10))
+    assert (count, distinct) == (49152, 380928)
     return clauses
 
 

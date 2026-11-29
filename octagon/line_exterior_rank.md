@@ -119,3 +119,8 @@ These give the matching upper bound, and the universal identities give
 the other two upper bounds.
 
     python octagon/line_exterior_rank.py
+
+For two [root lines through the same point](line_exterior_pencil.md),
+the first two sectors can be unfolded from their common incidence data.
+The successive rank gains for unfolding the three sectors in any order
+are 256, 252 and 184.
