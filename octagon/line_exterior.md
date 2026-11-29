@@ -252,3 +252,46 @@ conditions an all-18 apartment can satisfy. Its extension to an ambient
 octagon is open.
 
     python thin/apartment_failed_pairs.py
+
+## The fixed Ree–Tits folded matrix determines its leaf split
+
+Let B have one row per exterior line and one column per sibling pair,
+with the two leaf columns of the fine incidence matrix M added together.
+Every column of B meets eight exterior lines. A lift splits them into the
+two sets of four that meet the two leaves. Interchanging the two names
+within one pair gives the same lift.
+
+**Conditional recognition.** If B at any root is isomorphic to the
+Ree–Tits folded matrix, the octagon is Ree–Tits. Row and column
+permutations transport any proposed lift to the following fixed matrix.
+
+On a simple cycle of length 2k of B, a passage between exterior lines at
+one column costs two incidence edges if the lines use the same leaf and
+four via the common inward line otherwise. Distinct columns have disjoint
+leaf pairs and distinct inward lines, so the lifted cycle is simple.
+Writing j for the number of passages that change leaves, girth sixteen
+requires k+j ≥ 8. Every passage on an eight-cycle must therefore change
+leaves. On the classical support these forced oppositions at each column
+are exactly four disjoint pairs of incident rows. Choosing a bit for
+each pair and fixing the label of the first row leaves three free bits
+per column. Every such choice already has four rows at each leaf.
+
+The [verifier](line_exterior_split.py) enumerates cycles from their least
+row and pairs the two paths to the opposite vertex. It finds 49,152
+ten-cycles. Each requires at least three of its five passages to switch.
+Equivalently, each choice of three passages must contain a switch. After
+omitting clauses with an already forced switch and removing duplicates,
+there are 380,928 ternary clauses on the switch variables. The classical
+split satisfies all of them. Blocking it leaves an unsatisfiable formula.
+The auxiliary XOR variables are completely determined by the pair bits,
+so the blocking clause removes exactly one oriented assignment. Thus the
+fine exterior is classical. All its 768 candidate sibling pairs are
+marked, so the matching criterion identifies the whole octagon. Whether some root always has this folded
+matrix remains open.
+
+With NumPy, SciPy and python-sat installed, the following command also
+exports the exact blocked instance and the solver certificate. The
+verifier replays every clause addition by reverse unit propagation with
+a second backend and requires a final empty clause.
+
+    python octagon/line_exterior_split.py --cnf blocked.cnf --proof blocked.drat
