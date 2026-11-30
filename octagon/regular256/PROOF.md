@@ -2,6 +2,8 @@
 
 Computer-assisted research proof for independent verification. Here regular refers to a deck group acting transitively on each fibre. The underlying graphs of all the covers under consideration have valency five.
 
+The subsequent [seven-moment argument](../component_moment.md) excludes size 256 with arbitrary monodromy. The computations below record the earlier restricted exclusions.
+
 ## An unconditional spectral bound
 
 Let A be point adjacency and O the opposite layer at a point x. The intersection array is {10,8,8,8;1,1,1,5}, and the eigenvalues are 10,5,1,−3,−5. The least eigenspace has dimension 78. Its normalized point vectors e_y have Gram matrix G with entries (−1/2)^d(y,z), a scalar multiple of the orthogonal spectral projector. Their total frame operator is (1755/78)I. On each three-point line the vectors sum to zero. This representation is used by Cohen, O'Brien and Shpectorov in Proposition 7.4. [Paper](https://www.math.auckland.ac.nz/~obrien/research/octagon.pdf)

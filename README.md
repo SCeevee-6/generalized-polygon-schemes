@@ -24,6 +24,8 @@ same uniqueness problem. None closes the unrestricted question.
 
 - [Seven folded rows force a grid](octagon/folded_cube.md). A cube with one vertex omitted suffices without sector labels. This recognizes the classical matrix after any 127 column erasures or 511 row erasures. A single square after contracting one matching in an opposite component also suffices. Connected 64-sheet graph covers can pass all five square tests.
 
+- [No 256-point opposite component](octagon/component_moment.md). At every point the opposite shell is connected on 1,024 points or splits as 512 + 512. The proof combines an ambient cubic spectral inequality with seven walk moments on the complement of the Clebsch trace fibres.
+
 - At collinear roots, outer components of sizes $256i,256j$ intersect in exactly
   $32ij$ points. All three component labels on a random opposite line are
   independent. [Collinear component counts](octagon/collinear_components.md)

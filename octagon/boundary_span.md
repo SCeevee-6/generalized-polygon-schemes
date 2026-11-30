@@ -7,8 +7,7 @@ matrix $B=(g_{d(u,v)})_{u,v\in S}$ using ambient distances. Then
 \[
                      \operatorname{rank}_{\mathbb R} B=351-k .
 \]
-In particular rank 350 means connected, and ranks 349, 348 and 347 mean
-two, three and four components. No distances between opposite points
+The [component-size theorem](component_moment.md) leaves exactly two possibilities: rank 350 for a connected shell and rank 349 for two 512-point components. No distances between opposite points
 of the root are needed. Here and below the proofs use the
 [boundary-count theorem](README.md).
 

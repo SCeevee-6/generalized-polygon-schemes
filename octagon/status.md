@@ -7,6 +7,8 @@ reopened the earlier cross-edge search; the corrected search is now complete and
 leaves nothing, so among elementary abelian regular 512 covers only the Ree–Tits
 component survives.
 
+The [component-size theorem](component_moment.md) supersedes the restricted 256-point exclusions. Every point now has either one 1,024-point opposite component or two of size 512.
+
 ## An obstruction on the bare outer graph
 
 Let C be any 512-point opposite component. Every shell-three point carries

@@ -6,6 +6,8 @@ Fix a point x of a generalized octagon of order (2,4), let B be the 640 points a
 opposite x, and let the outer graph be collinearity on O. Each component is a cover of the Clebsch graph (even
 five-bit words, adjacency at Hamming distance 4) through the trace words, and the sheet numbers add up to 64.
 
+The [component-size theorem](component_moment.md) excludes 256 and 768 points by an unconditional spectral argument. Only a connected 1,024-point shell or two 512-point components can occur.
+
 ## 1. One-component recognition, checked again
 
 `verify_recognition.py` rebuilds O(2) from the ATLAS generators of T on 1755 points (TF42G1-p1755B0.g1/.g2;
@@ -121,12 +123,12 @@ conditions do the work.
 
 ## 5. What is still open
 
-* Component sizes are 256, 512, 768 or 1024 (§3), so the patterns are 1024, 768 + 256, 512 + 512, 512 + 256 + 256 and
+* Component sizes are 256, 512, 768 or 1024 (§3), giving the original candidate patterns 1024, 768 + 256, 512 + 512, 512 + 256 + 256 and
   4 × 256. `regular256/` excludes every 256-point component that is a regular cover (all deck groups of order 16),
   through the spectral window [−4, −2] ∪ [−1, 1 + √6] for nonprincipal eigenvalues of such a component and a tower of
   double covers. A second end-to-end implementation now checks all stages, including the 168 order-four records
   and the terminal bipartiteness tests. See [regular256/README.md](regular256/README.md). The [double-tower extension](regular256/PROOF.md) also excludes every 256-point cover with 2-group monodromy.
-  The other 256-point components, 768- and 1024-point components, and 512-point components
+  The [component-size theorem](component_moment.md) now excludes every 256- and 768-point component. The 1024-point components and 512-point components
   that are not regular elementary abelian covers are all still open.
 * The Gram representation gives the eigenvalue bound of §3 but I have no case where it rejects a 512-point cover that
   the distance tests keep. For two mates at one boundary point all four endpoint distances are 2, which already makes
