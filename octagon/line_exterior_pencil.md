@@ -203,3 +203,5 @@ Run from the repository root with NumPy, SciPy and python-sat.
 
     python octagon/line_exterior_pencil.py
     python octagon/line_exterior_erasures.py
+
+The [leaf inertia theorem](line_exterior_inertia.md) gives a further test using these same 512 recovered splits. Its 1,280-column symmetric matrix has nullity at least 229 at each of the two roots.
