@@ -24,6 +24,10 @@ same uniqueness problem. None closes the unrestricted question.
 
 - [Seven folded rows force a grid](octagon/folded_cube.md). A cube with one vertex omitted suffices without sector labels. This recognizes the classical matrix after any 127 column erasures or 511 row erasures. A single square after contracting one matching in an opposite component also suffices. Connected 64-sheet graph covers can pass all five square tests.
 
+- [Outer-shell inertia](octagon/outer_inertia.md). Every opposite graph has at most 312 eigenvalues above one and 72 below minus three. Both one and minus three have multiplicity at least 40. The square-free example has a certified 324-dimensional positive subspace after shifting by one.
+
+- [A boundary obstruction for square-free double covers](octagon/double_cover_boundary.md). Fewer than $2^{181}$ of the $2^{207}$ classes over the classical component can extend. The explicit uncoloured graph and three symmetry families are excluded.
+
 - [No 256-point opposite component](octagon/component_moment.md). At every point the opposite shell is connected on 1,024 points or splits as 512 + 512. The proof combines an ambient cubic spectral inequality with seven walk moments on the complement of the Clebsch trace fibres.
 
 - At collinear roots, outer components of sizes $256i,256j$ intersect in exactly

@@ -135,9 +135,7 @@ has least eigenvalue greater than $-4$, within the
 [universal lower bound](regular256/PROOF.md). For both sheet-parity
 adjacency blocks $H$, it produces an integer factor $F$ for which
 $10^{10}(4I+H)-FF^T$ is strictly diagonally dominant with positive
-diagonal. The positivity test is exact. These examples are graphs
-with trace maps. Whether the necessary boundary incidences can exist
-simultaneously at every root is the remaining issue.
+diagonal. The positivity test is exact. The [boundary obstruction](double_cover_boundary.md) excludes this explicit graph even without its trace map, all deck-invariant, four-cycle and five-cycle classes specified there, and all but fewer than one class in $2^{26}$ of the labelled family.
 
 Run from the repository root:
 
