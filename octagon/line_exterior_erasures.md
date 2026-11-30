@@ -82,3 +82,6 @@ a root in the certified family in every octagon remains open.
 Run from the repository root with NumPy, SciPy and python-sat.
 
     python octagon/line_exterior_erasures.py
+
+The [seven-row argument](folded_cube.md) subsequently raised the
+uniform column bound to 127 and also permits row erasures.

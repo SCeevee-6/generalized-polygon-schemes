@@ -22,6 +22,8 @@ same uniqueness problem. None closes the unrestricted question.
 
 - [Two root lines through one point](octagon/line_exterior_pencil.md) determine 512 leaf splits at each root. These splits add exactly 508 to the folded rank. This excludes 1,024 simultaneous trades per tested root pair that pass the full rank drop at both roots. The [three-column recognition theorem](octagon/line_exterior_erasures.md) identifies Ree–Tits whenever one folded matrix agrees with the classical matrix after deleting at most three columns from each.
 
+- [Seven folded rows force a grid](octagon/folded_cube.md). A cube with one vertex omitted suffices without sector labels. This recognizes the classical matrix after any 127 column erasures or 511 row erasures. A single square after contracting one matching in an opposite component also suffices. Connected 64-sheet graph covers can pass all five square tests.
+
 - At collinear roots, outer components of sizes $256i,256j$ intersect in exactly
   $32ij$ points. All three component labels on a random opposite line are
   independent. [Collinear component counts](octagon/collinear_components.md)
