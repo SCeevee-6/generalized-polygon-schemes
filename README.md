@@ -26,6 +26,8 @@ same uniqueness problem. None closes the unrestricted question.
 
 - [Middle triples and whole-graph obstructions](octagon/middle_flag_obstruction.md). The signed table passes the joint Gram test, but three signed middles admit no leaf. [Search replay](octagon/flag_search/README.md) and [exact census witnesses](thin/census/README.md).
 
+- [Leaf partitions and projections onto intersecting lines](octagon/middle_leaf_pencil.md). Exactly $36^{16}$ labelled tables in one family admit all 192 leaf partitions, with every face in a 16-face component. Comparing two rows at one intersecting line forces a grid throughout the family.
+
 - [Exact leaf inertia at a line root](octagon/line_exterior_inertia.md). The shifted leaf adjacency has inertia $(975,485,76)$. Two adjacent folded charts must each give a partial matrix of nullity at least 229. Their joint five-branch matrix has nullity at least 275, attained in Ree–Tits. The test excludes all 195,840 same-sector two-column trades in the classical fine exterior.
 
 - [Outer-shell inertia](octagon/outer_inertia.md). Every opposite graph has at most 312 eigenvalues above one and 72 below minus three. Both one and minus three have multiplicity at least 40. The square-free example has a certified 324-dimensional positive subspace after shifting by one.

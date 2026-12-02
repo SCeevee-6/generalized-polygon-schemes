@@ -183,3 +183,5 @@ at all 192 signed middles. The test for a single group is weaker than
 requiring eight disjoint groups covering all 32 rows.
 
     python octagon/middle_flag_completion.py
+
+The [leaf partitions and intersecting-line test](middle_leaf_pencil.md) exhibit tables passing all 192 partition tests simultaneously and give a two-row grid certificate for their switch family.
