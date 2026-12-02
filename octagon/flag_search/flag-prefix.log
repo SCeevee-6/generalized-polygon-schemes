@@ -1,0 +1,19 @@
+iteration 0 repeated triples 1024 short cycle cuts 0 cumulative clauses 1024
+iteration 1 repeated triples 0 short cycle cuts 1000 cumulative clauses 2024
+iteration 2 repeated triples 0 short cycle cuts 1000 cumulative clauses 3024
+iteration 3 repeated triples 2 short cycle cuts 1000 cumulative clauses 4026
+iteration 4 repeated triples 6 short cycle cuts 1000 cumulative clauses 5032
+iteration 5 repeated triples 6 short cycle cuts 1000 cumulative clauses 6038
+iteration 20 repeated triples 13 short cycle cuts 1000 cumulative clauses 21217
+iteration 40 repeated triples 8 short cycle cuts 1000 cumulative clauses 41408
+iteration 60 repeated triples 9 short cycle cuts 1000 cumulative clauses 61638
+iteration 80 repeated triples 21 short cycle cuts 1000 cumulative clauses 81912
+iteration 100 repeated triples 18 short cycle cuts 1000 cumulative clauses 102207
+iteration 120 repeated triples 14 short cycle cuts 1000 cumulative clauses 122489
+iteration 140 repeated triples 13 short cycle cuts 1000 cumulative clauses 142751
+iteration 160 repeated triples 19 short cycle cuts 1000 cumulative clauses 163070
+iteration 180 repeated triples 17 short cycle cuts 1000 cumulative clauses 183356
+iteration 200 repeated triples 9 short cycle cuts 1000 cumulative clauses 203627
+iteration 220 repeated triples 19 short cycle cuts 1000 cumulative clauses 223947
+iteration 240 repeated triples 17 short cycle cuts 1000 cumulative clauses 244267
+reached 250 candidates without classification; total clauses 253375

@@ -1,0 +1,13 @@
+incidence line rule 6592 of 8982
+incidence compatible lines 6490 of 6592
+remaining points 753 78 lines 6490 596
+profiles 753 78 line types 6490 596
+matrix (1382, 674) 108474
+star patterns 3139 new rows 1243
+full matrix (2625, 3813) 128936
+incidence line rule 6592 of 8982
+incidence compatible lines 6490 of 6592
+remaining points 753 78 lines 6490 596
+Verified 18222 positive point profiles and 3685 positive star-system variables.
+Verified reversed edge counts, pair margins, cubic identities, triple counts and 2625 star-system rows exactly.
+Coarse profile orbits with fractional global counts for this witness: 0

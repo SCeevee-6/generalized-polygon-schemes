@@ -24,6 +24,8 @@ same uniqueness problem. None closes the unrestricted question.
 
 - [Seven folded rows force a grid](octagon/folded_cube.md). A cube with one vertex omitted suffices without sector labels. This recognizes the classical matrix after any 127 column erasures or 511 row erasures. A single square after contracting one matching in an opposite component also suffices. Connected 64-sheet graph covers can pass all five square tests.
 
+- [Middle triples and whole-graph obstructions](octagon/middle_flag_obstruction.md). The signed table passes the joint Gram test, but three signed middles admit no leaf. [Search replay](octagon/flag_search/README.md) and [exact census witnesses](thin/census/README.md).
+
 - [Exact leaf inertia at a line root](octagon/line_exterior_inertia.md). The shifted leaf adjacency has inertia $(975,485,76)$. Two adjacent folded charts must each give a partial matrix of nullity at least 229. Their joint five-branch matrix has nullity at least 275, attained in Ree–Tits. The test excludes all 195,840 same-sector two-column trades in the classical fine exterior.
 
 - [Outer-shell inertia](octagon/outer_inertia.md). Every opposite graph has at most 312 eigenvalues above one and 72 below minus three. Both one and minus three have multiplicity at least 40. The square-free example has a certified 324-dimensional positive subspace after shifting by one.

@@ -1,0 +1,3 @@
+iteration 0 repeated triples 1024 short cycle cuts 0 cumulative clauses 1024
+iteration 1 repeated triples 0 short cycle cuts 1000 cumulative clauses 2024
+reached 2 candidates without classification; total clauses 2024
