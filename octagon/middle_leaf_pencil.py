@@ -76,7 +76,7 @@ def check_middle(table):
     return first[component]
 
 
-def admissible_blocks(table, support, sector, rows):
+def admissible_blocks(table, support, sector, rows, *, known_branches=None):
     """All induced four-edge matchings with four different branches on each side.
 
     The returned entries index the supplied rows locally. The family census
@@ -86,8 +86,10 @@ def admissible_blocks(table, support, sector, rows):
     left, right = table[rows, j], table[rows, k]
     chords = support[sector, left[:, None], right[None, :]]
     compatible = ~(chords | chords.T)
-    for branch in (left // 16, right // 16):
-        compatible &= branch[:, None] != branch[None, :]
+    for i, labels in ((j, left), (k, right)):
+        if known_branches is None or i in known_branches:
+            branch = labels // 16
+            compatible &= branch[:, None] != branch[None, :]
     forward = [set(np.flatnonzero(compatible[r, r+1:]) + r+1) for r in range(len(rows))]
     return [(a, b, c, d) for a in range(len(rows)) for b in forward[a]
             for c in forward[a] & forward[b] for d in forward[a] & forward[b] & forward[c]]

@@ -170,3 +170,5 @@ Run from the repository root. The model control verifies the projection
 identity at all 2,048 rows for each of the three choices of p at line 0.
 
     python octagon/middle_leaf_pencil.py --classical-control
+
+The [eight-projection theorem](middle_pencil_fan.md) excludes all $2^{256}$ twin refinements even with free choices of every sector tree. The [five-line pencil test](middle_pencil_orbits.md) compares incident signed charts before choosing their leaves.
