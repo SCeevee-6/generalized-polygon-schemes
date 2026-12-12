@@ -18,6 +18,12 @@ same uniqueness problem. None closes the unrestricted question.
 
 ## Main proof files
 
+- [Uniform trace parity](thin/uniform_trace_parity.md) proves that every point sees exactly sixteen trace words. The [apartment upper-bound criterion](thin/trace_upper_bound.md) reduces uniqueness to excluding counts of 22 and 24. It proves that a bound of 20 everywhere forces equality, transport of the five matchings by projections, and a grid. The [trace gap](thin/trace_gap.md) forces any second octagon to exceed 20 at a minimum of 26 roots, in at least 12,480 entries. The upper bound remains open.
+
+- The [midpoint test](thin/midpoint_traces.md) gives a criterion involving only first steps on geodesics. At any root with a count above 20, every pair of directions gives at least 64 split midpoint sets among 256 choices.
+
+- [Apartment triple counts at every root](thin/apartment_trace_counts.md). Of the 10,240 apartment triples at a point, at least 512 have more than 18 common points in the specified shells. Their overall mean is at least 18.2, and 20 is the only possible constant value at a root. At a one-parity root with no count of 20, at least half must instead have count 22.
+
 - The [line-exterior matching criterion](octagon/line_exterior.md) tests whether a single inward line forces a grid. A second octagon would require a perfect matching of 768 unmarked pairs at every root. Its incidence matrix must also have the [exact rank drop of 692](octagon/line_exterior_rank.md). The [leaf-split verifier](octagon/line_exterior_split.py) proves that a single root with the Ree–Tits folded matrix forces the classical exterior. In Ree–Tits all 768 candidate pairs create grids, 48 apiece. A [sharp re-pairing construction](octagon/root_grid_switch.md) removes all doubled triples at one root at the cost of 8,192 fourteen-cycles.
 
 - [Two root lines through one point](octagon/line_exterior_pencil.md) determine 512 leaf splits at each root. These splits add exactly 508 to the folded rank. This excludes 1,024 simultaneous trades per tested root pair that pass the full rank drop at both roots. The [three-column recognition theorem](octagon/line_exterior_erasures.md) identifies Ree–Tits whenever one folded matrix agrees with the classical matrix after deleting at most three columns from each.
