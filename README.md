@@ -4,6 +4,20 @@ This branch collects the repository's work toward deciding whether the
 generalized octagon of order $(2,4)$ is unique. The general uniqueness
 problem remains open.
 
+## Binary opposition rank and marked lines
+
+The [rank-28 argument](bridge/GO24-marked-lines.md) gives a necessary condition of **at least 256 marked lines**. A line is marked if, at one of its points, a distance-two parent reached through that line has at most four trace words among its 64 opposite descendants. Rank 28 with that many marks and higher even ranks remain unresolved.
+
+| Stage | Proofs |
+| --- | --- |
+| Trace restrictions | [Three-line criterion and exceptional roots](signed/three_lines.md) |
+| Binary ranks | [Opposition rank, five forks and empty activity](signed/GO24-opposition-rank.md) · [Recognition at rank 26](signed/GO24-rank26.md) |
+| Local ranks | [Tight flags](signed/GO24-tight-flags.md) · [Large balls](signed/GO24-large-balls.md) |
+| Signed correlations | [Triple counts and transport](signed/GO24-signed-transport.md) |
+| Rank 28 | [Overlapping geodesics](bridge/GO24-windows.md) · [Existence of a marked line](bridge/GO24-rank28-windows.md) · [The 256-line bound](bridge/GO24-marked-lines.md) |
+
+Run `sh bridge/replay.sh` from the repository root. The [verification guide](bridge/README.md) and [recorded output](bridge/replay.log) cover the finite checks and model tests. The notes give the geometric proofs.
+
 ## Status
 
 A conditional theorem is proved by computer-assisted finite case analysis.

@@ -1,0 +1,78 @@
+===signed/check_signed.py
+Disagreeing labels after independent column relabeling 3072
+Distinct frequency sets by size of sumset {14: 420, 8: 15}
+Character, normal and pattern checks passed
+High points, defective flags, rank >=4 flags, lines 26 130 87 44
+High points, defective flags, rank >=4 flags, lines 351 702 468 234
+===signed/check_pencil.py
+Paired planes 13 of 35 {'common_nonzero': 70, 'no_matching': 70}
+Only one paired plane kills just one nonzero pair sum
+All 5 choices of four directions admit 6 disjoint assignments each
+No additional matching in any of the four pencils is disjoint from those in the others
+Small parameter tuples passing the bounds 6814
+Minima for targets, defects, rank >=4 flags and lines [62, 274, 242, 92]
+===signed/check_spaces.py
+Five 3-spaces in dimension 7 passed intersection, quotient and span tests
+===signed/check_signed_model.py
+Signed checks over all 2925 lines and 187200 triples
+Number of opposite lines per triple, with frequencies {0: 93600, 64: 93600}
+Evaluation ranks on all flags {3: 8775}
+===signed/check_large_balls.py
+witness, empty, twisted 1 1 0 {6: 3}
+witness, empty, twisted 1 0 2 {'collision': 9, 6: 6, 0: 6, 5: 6}
+witness, empty, twisted 0 1 2 {'collision': 3, 0: 6}
+Each of 2 certificate rows passed 25 pair and 72 vertex tests
+All 48 size cases excluded, exceptional cases [(1, 7), (1, 8), (1, 10), (1, 11), (1, 13), (1, 14), (2, 13), (2, 14), (2, 15)]
+Required number of balls of rank at least 16: 16
+===signed/check_tight.py
+Saturated group counts by rank and half sizes {(2, 2, 2): 42, (2, 4, 4): 28, (3, 2, 2): 168}
+Signed sum and energy identities passed
+Cycles by number of edges {0: 1, 3: 4, 4: 3}
+Smallest allowed (bad, split, total) (85, 1, 86)
+Lower bounds on lines and flags 29 57
+===signed/check_classical.py
+Ball and line ranks over all points and lines Counter({14: 1755}) Counter({8: 2925})
+Common 16-space identity and internal repeats on 15 flags over the 5 lines at zero
+===signed/check_rank26.py
+Two halves (sizes, absolute Fourier sum) {(2, 2, 8): 42, (2, 2, 16): 168, (2, 4, 8): 84, (4, 2, 8): 84, (4, 4, 0): 28, (4, 4, 8): 364}
+All 15 choices of two matchings of a color leave at most two disjoint other matchings
+Class characters and agreement checks passed
+===signed/three_lines.py
+Two direct assignments: {'repeat': 3, '5': 6}
+direct, repeated, empty, C5, C6, C9
+0 19 6 0 0 2
+1 9 6 6 6 0
+2 9 6 12 0 0
+3 19 8 0 0 0
+Choices with the three directions fixed: 216
+Exact spectral and tree bounds verified
+===signed/rank_tests.py
+4 by 4 parity matrices by number of classes {1: 32, 2: 288, 4: 192}
+Feasible (number assigned, twice frequency) [(1, 1), (3, 2)]
+Nonprincipal line opposition eigenvalues [-32, 32, -32, 8]
+Mark bound 170
+Ree-Tits r,t,k,d_0 and s_U through 0 26 52 0 14 [8, 8, 8, 8, 8]
+Model frame checks passed
+===signed/model_check.py
+Joint binary ranks: {7: 10}
+Trace word counts per parent: {4: 80}
+Number of partitions up to signs per line: {1: 5}
+===signed/fork_bound.py
+Omitted slot 0 rejected 32 centered control 1
+Omitted slot 1 rejected 32 centered control 1
+Omitted slot 2 rejected 32 centered control 1
+Omitted slot 3 rejected 32 centered control 1
+Omitted slot 4 rejected 32 centered control 1
+Omitted slot 5 rejected 32 centered control 1
+===thin/trace_gap.py
+Nonempty subgraphs of minimum degree two by size {5: 12, 6: 10, 8: 45, 9: 50, 10: 111, 11: 150, 12: 155, 13: 75, 14: 15, 15: 1}
+3125 slot choices and 81 parent value lists checked
+Exact global inequality checked, at least 68 exceptional roots
+Minority line bounds checked, at least 26 roots with counts above 20
+===thin/trace_upper_bound.py
+6 partitions, all affine up to labeling
+32 failed metrics incompatible with all six forks, 1 centered control
+===thin/grid_path_closure.py
+path contradiction classes 26 labelings 806
+seed contradiction classes 96 labelings 4698
+coincident partners classes 252 labelings 14179

@@ -1,0 +1,9 @@
+Ordered zero-sum GL squares by two ranks [((0, 0), 6), ((0, 1), 18), ((0, 2), 12), ((1, 0), 18), ((1, 1), 18), ((2, 0), 12), ((2, 2), 12)]
+Moment bound on all 3125 slot types
+0000 orbit 12 upper bound 13/8
+0010 orbit 24 upper bound 3/2
+0011 orbit 12 upper bound 3/2
+0012 orbit 24 upper bound 3/2
+0112 orbit 3 upper bound 5/3
+0121 orbit 6 upper bound 5/3
+Minimum centers with no empty slots 33
