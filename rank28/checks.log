@@ -1,0 +1,17 @@
+twist 0 rank histogram {8: 20, 10: 652, 12: 624}
+twist 1 rank histogram {8: 20, 10: 652, 12: 624}
+Mixed sign and block rank tests passed.
+1260 systems. Supports with equal normals: 0. Distinct normals: 24.
+All 24 form one orbit. Possible repeat values: [0, 5, 9, 12]
+Magnitudes on the three cosets: [(8, 1, 7), (8, 2, 6), (8, 3, 5), (8, 4, 4), (8, 5, 3), (8, 6, 2), (8, 7, 1)]
+Direct support enumeration {(2, 9): 630, (3, 9): 525, (4, 9): 120, (2, 12): 630, (3, 12): 525, (4, 12): 120} survivors {(2, 12): 24}
+Kernel test 0 {8: 20, 10: 652, 12: 624}
+Kernel test 1 {8: 20, 10: 652, 12: 624}
+Kernel test 2 {6: 1, 8: 65, 10: 790, 12: 440}
+Rank-30 local pairs checked 441
+Switches, matching positions and transfer inequalities passed.
+Active sets: 84. Distinct feasible vertices: 10
+Minimum n bound: 67275/77
+Minimum m bound: 75396321/54487
+Minimizing p: 0 11/23 0 0 0 12/23  w: 77/23
+Integer conclusions: n >= 874  m >= 1384

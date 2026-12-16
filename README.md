@@ -6,7 +6,9 @@ problem remains open.
 
 ## Binary opposition rank and marked lines
 
-The [rank-28 argument](bridge/GO24-marked-lines.md) gives a necessary condition of **at least 256 marked lines**. A line is marked if, at one of its points, a distance-two parent reached through that line has at most four trace words among its 64 opposite descendants. Rank 28 with that many marks and higher even ranks remain unresolved.
+The [rank-28 argument](bridge/GO24-marked-lines.md) gives a necessary condition of **at least 256 marked lines**. A line is marked if, at one of its points, a distance-two parent reached through that line has at most four trace words among its 64 opposite descendants. The [rank-28 proof for review](rank28/README.md) uses this bound to exclude rank 28. At rank 30, [at most three rank-eleven lines](rank28/GO24-rank30.md) pass through each point. Rank 30 and higher even ranks remain open.
+
+The [fourth-degree identity](fourth/GO24-fourth-moment.md) applies at every rank. A [conditional argument](fourth/GO24-single.md) treats single activity at every distance-three pair. Run `python3 fourth/check_fourth.py` for the arithmetic checks.
 
 | Stage | Proofs |
 | --- | --- |
