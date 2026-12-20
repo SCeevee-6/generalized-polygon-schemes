@@ -100,7 +100,7 @@ $$
 $$
 Here $a_j$ is the nearer neighbor for $x$ on direction $j$ at $o$.
 
-The vector $v_a$ is perpendicular to the one-ball at $a$. Indeed $\langle R_x a,a\rangle=\langle R_y a,a\rangle=6$ and $\langle R_x a,o\rangle=\langle R_y a,o\rangle=-3$ for each outward neighbor. The other two neighbors of $a$ on its inward line are killed by both residual projections. Consequently the two neighbors at $o$ on direction $j$ have opposite evaluations on $v_a$. Over the eight choices of $o$ their pairs are disjoint subsets of the second shell of $a$. The shell formula for $W_2(a)$ in [GO24-exterior §1](GO24-exterior.md) gives
+The vector $v_a$ is perpendicular to the one-ball at $a$. Indeed $\langle R_x a,a\rangle=\langle R_y a,a\rangle=6$ and $\langle R_x a,o\rangle=\langle R_y a,o\rangle=-3$ for each outward neighbor. On the inward line $ac$ both projections kill $c$. The other point is $-a-c$, hence also perpendicular to $v_a$ by the equality at $a$. Consequently the two neighbors at $o$ on direction $j$ have opposite evaluations on $v_a$. Over the eight choices of $o$ their pairs are disjoint subsets of the second shell of $a$. The shell formula for $W_2(a)$ in [GO24-exterior §1](GO24-exterior.md) gives
 $$
               \sum_{o,j}\langle v_a,a_j\rangle^2
                      \le \tfrac12\langle v_a,W_2(a)v_a\rangle

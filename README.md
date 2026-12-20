@@ -4,6 +4,22 @@ This branch collects the repository's work toward deciding whether the
 generalized octagon of order $(2,4)$ is unique. The general uniqueness
 problem remains open.
 
+## The line triple count
+
+The [sign-reversal criterion](exterior/GO24-reversal.md) counts triples at
+mutual distance three, one point from each 64-point sector of a line.
+Ree–Tits has 71,884,800 in total. The [first gap](exterior/GO24-reversal-gap.md)
+is strengthened by [the reversal energy and midpoint argument](exterior/GO24-reversal-energy.md).
+A second octagon would have at least **72,915,632** triples and at least
+**866** exceptional roots. A universal mean of at most **24,928** per line
+would suffice for uniqueness. This upper bound remains open.
+
+~~~sh
+python3 exterior/reversal.py --model
+python3 exterior/reversal_gap.py
+python3 exterior/reversal_energy.py --model
+~~~
+
 ## Alternating forms and line opposition
 
 [The exterior rank criterion](exterior/GO24-exterior.md) and the
