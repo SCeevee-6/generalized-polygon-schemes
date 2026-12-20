@@ -4,6 +4,25 @@ This branch collects the repository's work toward deciding whether the
 generalized octagon of order $(2,4)$ is unique. The general uniqueness
 problem remains open.
 
+## Alternating forms and line opposition
+
+[The exterior rank criterion](exterior/GO24-exterior.md) and the
+[support theorem](exterior/GO24-support.md) reduce recognition to existence
+of a nonzero solution of the distance-three exchange equations (11).
+[Local transport and signed line opposition](exterior/GO24-transport.md)
+give two ways to attack existence. One tests at most four scalar unknowns
+per root independently. The other asks for equality in a signed count on
+opposite lines. Both tests pass in Ree–Tits. Neither has been proved for
+all octagons of order $(2,4)$.
+
+Run the three checks with assertions enabled, NumPy and SciPy.
+
+~~~sh
+python3 exterior/verify.py --model
+python3 exterior/check.py --model
+python3 exterior/transport.py --model
+~~~
+
 ## Binary opposition rank and marked lines
 
 The [rank-28 argument](bridge/GO24-marked-lines.md) gives a necessary condition of **at least 256 marked lines**. A line is marked if, at one of its points, a distance-two parent reached through that line has at most four trace words among its 64 opposite descendants. The [rank-28 proof for review](rank28/README.md) uses this bound to exclude rank 28. At rank 30, [at most three rank-eleven lines](rank28/GO24-rank30.md) pass through each point. Rank 30 and higher even ranks remain open.
