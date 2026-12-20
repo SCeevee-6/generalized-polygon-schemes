@@ -1,0 +1,3 @@
+Checked 608,685 unordered triples of activity margins, all slacks nonnegative.
+Positive lower bounds with equality in the scalar check: 1
+Each line accounts for at most 12 times its excess. Total excess >= 4,080 in a second octagon.
