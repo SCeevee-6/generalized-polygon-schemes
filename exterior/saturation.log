@@ -1,0 +1,8 @@
+m=58: squared norm >= 1428717627/2042992 > 312
+m=59: squared norm >= 97950595919/224957855 > 312
+m=60: squared norm >= 4975028103/13461365 > 312
+m=61: squared norm >= 106052447993/315345478 > 312
+m=62: squared norm >= 18815041535/59826404 > 312
+Rank contradiction and score constants verified.
+Five flags: J^t J=M/2, JM=2J, commutation, support and agreement.
+By point transitivity: 5*1755*32 - 2925*48 = 140400
