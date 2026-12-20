@@ -1,0 +1,20 @@
+All contraction, projection and subspace constants verified.
+Root trace-class multiplicities, omitting zero classes: {(32, 32): 80}
+16 planes of dimension 2. Rank of the skew constraints on them: 15.
+Root contraction value counts: {-576: 1280, -288: 61440, -144: 655360, 0: 1643865, 144: 655360, 288: 61440, 576: 1280}
+Triangle distances and absolute contraction values: (3, 3, 3) Counter({0: 84480, 144: 40960, 576: 2560})
+Triangle distances and absolute contraction values: (3, 3, 4) Counter({0: 133120, 144: 122880})
+Triangle distances and absolute contraction values: (3, 4, 4) Counter({144: 204800, 0: 143360, 288: 20480})
+Triangle distances and absolute contraction values: (4, 4, 4) Counter({144: 286720, 0: 274432, 288: 61440})
+Distance-three exchange holds on all 1,123,200 ordered pairs.
+Nonzero vector in the third neighborhood space on all 640 root paths.
+Generator signs: (1, 1)
+All 2925 line sums vanish. Alternation holds on a basis. Contraction rank 78.
+Even sign matrices by class count: [(1, 32), (2, 288), (4, 192)]
+Exterior moment, Jacobi, Casimir and overlap constants verified
+B6 irreducibles through dimension 78: {(0, 0, 0, 0, 0, 0): 1, (0, 0, 0, 0, 0, 1): 64, (0, 1, 0, 0, 0, 0): 78, (1, 0, 0, 0, 0, 0): 13}
+C6 irreducibles through dimension 78: {(0, 0, 0, 0, 0, 0): 1, (0, 1, 0, 0, 0, 0): 65, (1, 0, 0, 0, 0, 0): 12, (2, 0, 0, 0, 0, 0): 78}
+E6 irreducibles through dimension 78: {(0, 0, 0, 0, 0, 0): 1, (0, 0, 0, 0, 0, 1): 78, (0, 0, 0, 0, 1, 0): 27, (1, 0, 0, 0, 0, 0): 27}
+E6 marking (0, 0, 0, 0, 1, 0) gives both opposite spectra
+E6 marking (1, 0, 0, 0, 0, 0) gives both opposite spectra
+Ree-Tits model: binary rank 26, T = 9 times the projector on its range, nullity 78
