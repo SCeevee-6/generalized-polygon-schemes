@@ -1,4 +1,4 @@
-"""Independent arithmetic and optional Ree--Tits checks for GO24-transport.md.
+"""Exact checks for GO24-transport.md and GO24-flags.md.
 
 Python 3.10+, with assertions.  --model uses check.build, NumPy and SciPy.
 No contraction or near-pair kernel from verify.py is used.
@@ -44,7 +44,18 @@ def constants():
                     assert out == [0]*4
                 else:
                     assert dot == 0 and out == [4*z for z in t] and prod4(t) == prod4(b)
-    print('Frame moments, dimension bounds and signed transport constants verified.')
+    # Jacobi operator of F on a point, indexed by distances 0,...,4.
+    val = [16,-8,4,-2,1]
+    arr = [[0,10,0,0,0], [1,1,8,0,0], [0,1,1,8,0],
+           [0,0,1,1,8], [0,0,0,5,5]]
+    jac = [sum(a*v*v for a,v in zip(row,val))-5*t*t for row,t in zip(arr,val)]
+    assert jac == [-640,128,32,8,20]
+    for j,t in enumerate(val):
+        rhs = F(15,360)+F(9,24)*((j==1)-(j==0))-F(3,2)*(j==0)
+        assert jac[j] == 384*rhs+4*t
+    assert 4320*F(2,3) == 2880 and 2880**2 == 2400*3456
+    assert 10*3*8 == 240
+    print('Frame moments, dimension bounds, transport and flag constants verified.')
 
 
 def prod4(a):
@@ -201,7 +212,31 @@ def local(d, lines, G):
     return L
 
 
-def glue(d, G, L, gens):
+def flag_check(d, lines, G, L, basis):
+    # Work with u wedge v = u v^t - v u^t. The P,Q entry below is
+    # 192 <P, F(0 wedge y) Q>, not divided by the length of 0 wedge y.
+    a, b = lines[:, :2].T
+    flags = lines[(lines==0).any(axis=1)]
+    assert flags.shape == (5,3) and np.all(flags[:,0] == 0)
+    sign = None
+    for y,z in flags[:,1:]:
+        det = G[0,a]*G[y,b]-G[0,b]*G[y,a]
+        def weights(i):
+            return (d[i]<=1).astype(np.int64)-(d[i]==2)
+        coeff = weights(y)-weights(z)
+        J = np.flatnonzero(coeff)
+        M = ((G[basis][:,a]*det)@G[b][:,J]-
+             (G[basis][:,b]*det)@G[a][:,J])
+        # 24 times the difference of residual projections contributes
+        # the coefficients above. The extra factor 3 is the normalization.
+        Q = (M*coeff[J])@G[J]
+        if sign is None:
+            sign = 1 if np.array_equal(Q,72*L[basis]) else -1
+        assert np.array_equal(Q,sign*72*L[basis])
+    print('Canonical formula agrees at all five flags at zero, up to a common sign.')
+
+
+def glue(d, lines, G, L, gens):
     # Pull each evaluation back to the root. Verify exchange on coordinates
     # spanning V by exact elimination modulo 101, independently of verify.py.
     B = G.copy() % 101
@@ -217,6 +252,7 @@ def glue(d, G, L, gens):
         if len(basis) == 78:
             break
     assert len(basis) == 78
+    flag_check(d, lines, G, L, basis)
     back = np.zeros_like(d, dtype=np.int32)
     back[0] = np.arange(len(d))
     queue = [0]
@@ -256,7 +292,7 @@ def model():
     assert np.array_equal(C@np.eye(5,dtype=int)[d[0]],R[d[0]])
     line_test(lines, G)
     L = local(d, lines, G)
-    glue(d, G, L, gens)
+    glue(d, lines, G, L, gens)
 
 
 if __name__ == '__main__':

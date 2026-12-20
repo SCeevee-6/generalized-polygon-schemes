@@ -15,6 +15,11 @@ per root independently. The other asks for equality in a signed count on
 opposite lines. Both tests pass in Ree–Tits. Neither has been proved for
 all octagons of order $(2,4)$.
 
+[An explicit candidate](exterior/GO24-flags.md) constructs the maps of
+(11) directly from incident lines, signed line opposition and residual
+projections. The three contributions on any line sum to zero. Agreement
+at each point and exchange are verified only in the known geometry.
+
 Run the three checks with assertions enabled, NumPy and SciPy.
 
 ~~~sh
