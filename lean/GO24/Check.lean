@@ -207,91 +207,107 @@ structure Observer where
   i : Nat
   j : Nat
   k : Nat
-  inward : Array UInt64
+  inward : Array Nat
 
-def triples (words : Array Word) (lines : Array Tri) : Array Observer × Bool := Id.run do
-  let n := words.size
-  let m := words[0]!.size
-  let mut index : HashMap Word Nat := {}
-  for i in List.range (n) do index := index.insert words[i]! i
-  let unique := index.size == n
+/-- Word index of each word (the last occurrence). -/
+def indexMap (words : Array Word) : HashMap Word Nat :=
+  (List.range words.size).foldl (fun m i => m.insert words[i]! i) {}
+
+/-- The third word of a line, letter by letter. -/
+def completeL : List Nat → List Nat → Option (List Nat)
+  | [], [] => some []
+  | a :: as', b :: bs => do
+    let c ← third a b
+    let cs ← completeL as' bs
+    pure (c :: cs)
+  | _, _ => none
+
+/-- Distance from the target line, given the distances from its three points. -/
+def dOf (x y w : Nat) : Nat := if x == 1 && y == 1 && w == 1 then 0 else min3 x y w + 1
+
+def needOf (d : Nat) : Nat := if d == 0 then 0 else if d == 8 then 3 else 1
+
+def obsGood (x y w : Nat) : Bool :=
+  let d := dOf x y w
+  decide (d ≤ 8) &&
+    ((if x < d then 1 else 0) + (if y < d then 1 else 0) + (if w < d then 1 else 0) == needOf d)
+
+/-- Targets where one point is farther than the line and below distance 8. -/
+def maskOf (e hi hj hk : Array Nat) : Nat :=
+  (List.range hi.size).foldl (fun acc a =>
+    if dOf hi[a]! hj[a]! hk[a]! < e[a]! && e[a]! < 8 then acc ||| 2 ^ a else acc) 0
+
+def observe (h : Array (Array Nat)) (i j k : Nat) : Option Observer :=
+  let hi := h[i]!
+  let hj := h[j]!
+  let hk := h[k]!
+  if (List.range hi.size).all (fun a => obsGood hi[a]! hj[a]! hk[a]!) then
+    some ⟨i, j, k, #[maskOf hi hi hj hk, maskOf hj hi hj hk, maskOf hk hi hj hk]⟩
+  else none
+
+def triplesL (words : Array Word) (lines : Array Tri) : List Observer :=
+  let idx := indexMap words
   let h := words.map fun w => heights w lines
-  let mut out : Array Observer := #[]
-  for i in List.range (n) do
-    let wi := words[i]!
-    for j in (List.range (n - i)).map (· + i) do
-      let wj := words[j]!
-      let mut z : Word := Array.mkEmpty m
-      let mut full := true
-      for t in List.range (m) do
-        match third wi[t]! wj[t]! with
-        | some r => z := z.push r
-        | none => full := false; break
-      if full then
-        match index.get? z with
-        | some k =>
-          if j ≤ k then
-            let ids := #[i, j, k]
-            let mut inward : Array UInt64 := #[0, 0, 0]
-            let mut good := true
-            for a in List.range (h[i]!.size) do
-                let x := h[i]![a]!
-                let y := h[j]![a]!
-                let w := h[k]![a]!
-                let d := if x == 1 && y == 1 && w == 1 then 0 else min3 x y w + 1
-                let below := (if x < d then 1 else 0) + (if y < d then 1 else 0) +
-                  (if w < d then 1 else 0)
-                let need := if d == 0 then 0 else if d == 8 then 3 else 1
-                if d > 8 || below != need then good := false; break
-                else
-                  for r in List.range (3) do
-                    let e := h[ids[r]!]![a]!
-                    if d < e && e < 8 then
-                      inward := inward.modify r (· ||| ((1 : UInt64) <<< a.toUInt64))
-            if good then out := out.push ⟨i, j, k, inward⟩
-        | none => pure ()
-  return (out, unique)
+  let wl := words.map Array.toList
+  (List.range words.size).flatMap fun i => (List.range (words.size - i)).filterMap fun t =>
+    let j := i + t
+    match completeL wl[i]! wl[j]! with
+    | none => none
+    | some z => match idx.get? z.toArray with
+      | none => none
+      | some k => if j ≤ k then observe h i j k else none
 
-/-- Five lines through a point; each active target is covered by exactly one. -/
-def cover (sets : Array UInt64) : UInt64 → Nat → Nat → Bool
+def triples (words : Array Word) (lines : Array Tri) : Array Observer × Bool :=
+  ((triplesL words lines).toArray, (indexMap words).size == words.size)
+
+/-- Exact cover of `rem` by at most `slots` of the given sets. -/
+def cover (sets : List Nat) : Nat → Nat → Nat → Bool
   | rem, slots, fuel =>
-    if rem == 0 then slots == 0 || (sets.size > 0 && sets[0]! == 0)
-    else if slots == 0 then false
+    if rem = 0 then slots == 0 || sets.contains 0
+    else if slots = 0 then false
     else match fuel with
       | 0 => false
       | fuel+1 =>
-        let bit := rem &&& (0 - rem)
-        sets.any fun s => (s &&& bit) != 0 && (s &&& rem) == s &&
+        let bit := 2 ^ rem.log2
+        sets.any fun s => (s &&& bit != 0) && (s &&& rem == s) &&
           cover sets (rem ^^^ s) (slots - 1) fuel
 
-def dedupSorted (xs : Array UInt64) : Array UInt64 :=
-  let s := xs.qsort (· < ·)
-  s.foldl (fun acc x => if acc.size > 0 && acc.back! == x then acc else acc.push x) #[]
+def dedupAdj : List Nat → List Nat
+  | a :: b :: l => if a == b then dedupAdj (b :: l) else a :: dedupAdj (b :: l)
+  | l => l
+
+def dedup (l : List Nat) : List Nat := dedupAdj (l.mergeSort (· ≤ ·))
+
+def activeOf (h : Array Nat) : Nat :=
+  (List.range h.size).foldl (fun s a => if 0 < h[a]! && h[a]! < 8 then s ||| 2 ^ a else s) 0
+
+def choicesOf (n : Nat) (all : List Observer) : Array (List Nat) :=
+  all.foldl (fun ch H =>
+    ((ch.modify H.i (H.inward[0]! :: ·)).modify H.j (H.inward[1]! :: ·)).modify H.k (H.inward[2]! :: ·))
+    (Array.replicate n [])
+
+def badOf (active : Array Nat) (ch : Array (List Nat)) (i : Nat) : Bool :=
+  !cover (dedup ch[i]!) active[i]! 5 6
+
+def pruneStep (active : Array Nat) (n : Nat) (all : List Observer) : List Observer :=
+  let ch := choicesOf n all
+  all.filter fun H => !(badOf active ch H.i || badOf active ch H.j || badOf active ch H.k)
+
+def pruneL (active : Array Nat) (n : Nat) : Nat → List Observer → List Observer
+  | 0, all => all
+  | f+1, all =>
+    let kept := pruneStep active n all
+    if kept.length == all.length then all else pruneL active n f kept
 
 /-- Iterated pruning; returns survivors and whether a fixed point was reached. -/
 def prune (words : Array Word) (lines : Array Tri) (all : Array Observer) :
-    Array Observer × Nat × Bool := Id.run do
+    Array Observer × Nat × Bool :=
   let n := words.size
-  let active : Array UInt64 := words.map fun w => Id.run do
-    let h := heights w lines
-    let mut s : UInt64 := 0
-    for a in List.range (h.size) do
-      if 0 < h[a]! && h[a]! < 8 then s := s ||| ((1 : UInt64) <<< a.toUInt64)
-    return s
-  let mut all := all
-  for _ in List.range (200) do
-    let mut choices : Array (Array UInt64) := Array.replicate n #[]
-    for H in all do
-      choices := choices.modify H.i (·.push H.inward[0]!)
-      choices := choices.modify H.j (·.push H.inward[1]!)
-      choices := choices.modify H.k (·.push H.inward[2]!)
-    let bad : Array Bool := (Array.range n).map fun i =>
-      !cover (dedupSorted choices[i]!) active[i]! 5 6
-    let kept := all.filter fun H => !(bad[H.i]! || bad[H.j]! || bad[H.k]!)
-    if kept.size == all.size then
-      return (all, n - (bad.filter id).size, true)
-    all := kept
-  return (all, 0, false)
+  let active := words.map fun w => activeOf (heights w lines)
+  let res := pruneL active n 200 all.toList
+  let ch := choicesOf n res
+  let fixed := (pruneStep active n res).length == res.length
+  (res.toArray, n - ((List.range n).filter (badOf active ch)).length, fixed)
 
 def perms : Nat → List (List Nat)
   | 0 => [[]]
@@ -390,7 +406,7 @@ def run (point : Bool) : Report := Id.run do
       let i := ids[r]!
       score := score + base[i]!
       for a in List.range (57) do
-        if (H.inward[r]! >>> a.toUInt64) &&& 1 == 1 then
+        if H.inward[r]!.testBit a then
           score := score + 5 * beta[i]![a]!
     for t in List.range (marked.size) do
       let key := sort3 row[H.i]![t]! row[H.j]![t]! row[H.k]![t]!

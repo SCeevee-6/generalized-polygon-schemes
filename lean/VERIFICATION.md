@@ -152,10 +152,31 @@ this change again gives every count in the table above.
   needs `--tstack=4000000`, now set in `lakefile.toml`. `lineWords` is now
   a list function, and the checker rerun again gives every count above.
 
+* Item 2, triples and pruning. `triples` and `prune` are now list
+  functions with `Nat` bitmasks (`GO24/Check.lean`). The exact-cover search
+  pivots on the highest remaining bit and tests `0 ∈ sets` directly. **This
+  version has not yet been run to completion**, so the counts above come
+  from the earlier version of `triples` and `prune`. It is also much slower:
+  `pruneStep` repeats the exact-cover search for every observer instead of
+  once per word. The proofs below do not depend on a run.
+  - `GO24/Bits.lean`: mask bits (`foldMask`, `maskOf_bit`, `activeOf_bit`),
+    completeness of the exact-cover search (`cover_complete`), membership
+    under `dedup`, and every observer's masks reaching `choicesOf`.
+  - `GO24/SurviveG.lean`: for any word system (`WordSys`: a vertex map, a
+    word per observer point present in the word list, real heights), every
+    line's observer triple in canonical index order is produced by
+    `triplesL` (`foundRealW`, via `obsReal`). It is never pruned
+    (`notBadW`): at each point the real masks of its five lines are disjoint
+    and cover its active targets, so the exact-cover search succeeds.
+    `survivesW` and `everyLineW` state the result.
+  - `pointSurvives` (`GO24/PointSys.lean`) and `lineSurvives`
+    (`GO24/LineSys.lean`) instantiate it for the five-arm point diagram and
+    for the three-arm line diagram. The line side assumes that no point
+    marks a seventh point.
+
 These lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`.
 Still open for `LocalCertificate`: (1) done (`wordComplete`,
-`lineWordComplete`); (2) a real observer triple survives `prune`, because the five
-lines at each point realize an exact cover; (3) the checker's score of a
+`lineWordComplete`); (2) done (`pointSurvives`, `lineSurvives`); (3) the checker's score of a
 surviving triple equals `ps`/`ls` in `Counting.lean` for the weight that the
 table defines; (4) evaluating `run` inside Lean. Kernel reduction of about
 10⁹ steps is not practical, so (4) needs either a much smaller certificate or

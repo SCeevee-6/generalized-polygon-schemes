@@ -4,6 +4,10 @@ import GO24.Apartment
 import GO24.Words
 import GO24.Realize
 import GO24.Theta
+import GO24.Bits
+import GO24.SurviveG
+import GO24.PointSys
+import GO24.LineSys
 
 namespace GO24.Geometry
 variable {V : Type} (G : Geometry V)
