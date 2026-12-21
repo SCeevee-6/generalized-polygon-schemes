@@ -122,11 +122,26 @@ this change again gives every count in the table above.
   `z` reads on `apV`. This is the pairwise compatibility test in the point
   enumeration, specialized to two real arms.
 
+* `GO24/Words.lean`, completeness of the point-word enumeration:
+  `wordComplete` shows that for opposite points `x`, `t`, five routes from
+  `x` to `t` through distinct lines at `x`, and any observer point `z`, the
+  37-letter word that `z` reads (`fullWord`) lies in `Check.pointWords`. It
+  assembles three steps:
+  - `armMem`: every real arm reading lies in `Check.armsL`, by
+    `Geometry.triple` on the four lines of the arm.
+  - `descCount`: if `0 < d(x,z) < 8`, exactly one of the five arms has its
+    first point no farther from `z` than `x` is, and the same holds at `t`.
+    The proof uses `uniqueDown` and a pigeonhole lemma, `cover5`.
+  - `visit_mem`: `visit` produces every pairwise-compatible sequence that
+    meets the descent counts. Pairwise compatibility of two real arms is
+    `pairPossible`, which follows from `apPossible` on the ring through
+    the two routes (`mkRing`, `pairWord`).
+  `arms`, `visit` and `pointWords` are now list functions. The checker
+  rerun after this change again gives every count in the table above.
+
 These lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`.
-Still open for `LocalCertificate`: (1) every observer configuration in a
-geometry produces an enumerated word: each real arm's reading lies in
-`arms`, the descent counts in `visit` hold, and the 37-letter word over five
-arms is reached (the pairwise test is `apPossible`); (2) a real observer triple survives `prune`, because the five
+Still open for `LocalCertificate`: (1) done on the point side
+(`wordComplete`); the line side (`lineWords`) is analogous and still open; (2) a real observer triple survives `prune`, because the five
 lines at each point realize an exact cover; (3) the checker's score of a
 surviving triple equals `ps`/`ls` in `Counting.lean` for the weight that the
 table defines; (4) evaluating `run` inside Lean. Kernel reduction of about

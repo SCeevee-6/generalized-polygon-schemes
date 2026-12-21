@@ -139,52 +139,52 @@ def possible (D : Diagram) (x : Word) : Bool :=
   let hs := heights x D.lines
   possibleH D fun i => hs[i]!
 
+/-- The forced third distances along a sequence of points. -/
+def chain : List Nat → Option (List Nat)
+  | u :: w :: rest => do
+    let r ← third u w
+    let rs ← chain (w :: rest)
+    pure (r :: rs)
+  | _ => some []
+
 /-- All fillings of one arm, including its spare points. -/
-def arms (a b : Nat) (point : Bool) : Array Word := Id.run do
-  let mut out : Array Word := #[]
-  for i in List.range (5) do
-    for j in List.range (5) do
-      for k in List.range ((if point then 5 else 1)) do
-        let v : Word := if point then #[a, i, j, k, b] else #[a, i, j, b]
-        let mut x : Word := if point then #[i, j, k] else v
-        let mut good := true
-        for t in (List.range (v.size - 1)).map (· + 1) do
-          if good then
-            match third v[t-1]! v[t]! with
-            | some r => x := x.push r
-            | none => good := false
-        if x.size == 7 then out := out.push x
-  return out
+def armsL (a b : Nat) (point : Bool) : List Word :=
+  (List.range 5).flatMap fun i => (List.range 5).flatMap fun j =>
+    (List.range (if point then 5 else 1)).filterMap fun k =>
+      let v : List Nat := if point then [a, i, j, k, b] else [a, i, j, b]
+      let x0 : List Nat := if point then [i, j, k] else v
+      (chain v).map fun ts => (x0 ++ ts).toArray
+
+def arms (a b : Nat) (point : Bool) : Array Word := (armsL a b point).toArray
 
 def ofDigits (s : String) : Word := (s.toList.map fun c => c.toNat - '0'.toNat).toArray
 
+def armWordOf (arm : Array Word) (ends : Word) (choice : List Nat) : Word :=
+  choice.foldl (fun w i => w ++ arm[i]!) ends
+
 /-- Depth-first choice of five arms, as `visit` in the C++ source. -/
 def visit (arm : Array Word) (ok : Array (Array Bool)) (a b : Nat) (ends : Word) :
-    Nat → Array Nat → Nat → Nat → Array Word → Array Word
-  | 0, choice, left, right, acc =>
-    if (0 < a && a < 4 && left != 1) || (0 < b && b < 4 && right != 1) then acc
-    else acc.push (choice.foldl (fun w i => w ++ arm[i]!) ends)
-  | fuel+1, choice, left, right, acc => Id.run do
-    let mut acc := acc
-    for i in List.range (arm.size) do
-      if choice.all (fun j => ok[j]![i]!) then
-        let ai := arm[i]!
-        acc := visit arm ok a b ends fuel (choice.push i)
-          (left + (if ai[0]! ≤ a then 1 else 0)) (right + (if ai[2]! ≤ b then 1 else 0)) acc
-    return acc
+    Nat → List Nat → Nat → Nat → List Word
+  | 0, choice, left, right =>
+    if (0 < a && a < 4 && left != 1) || (0 < b && b < 4 && right != 1) then []
+    else [armWordOf arm ends choice]
+  | fuel+1, choice, left, right => (List.range arm.size).flatMap fun i =>
+    if choice.all (fun j => ok[j]![i]!) then
+      visit arm ok a b ends fuel (choice ++ [i])
+        (left + (if arm[i]![0]! ≤ a then 1 else 0)) (right + (if arm[i]![2]! ≤ b then 1 else 0))
+    else []
 
-def pointWords : Array Word := Id.run do
+def okTable (cyc : Diagram) (ends : Word) (arm : Array Word) : Array (Array Bool) :=
+  (Array.range arm.size).map fun i => (Array.range arm.size).map fun j =>
+    possible cyc (ends ++ arm[i]! ++ arm[j]!)
+
+def pointWordsAt (cyc : Diagram) (a b : Nat) : List Word :=
+  let arm := arms a b true
+  visit arm (okTable cyc #[a, b] arm) a b #[a, b] 5 [] 0 0
+
+def pointWords : Array Word :=
   let cyc := mkDiagram 16 (fan 2) 0
-  let mut ans : Array Word := #[]
-  for a in List.range (5) do
-    for b in List.range (5) do
-      let ends : Word := #[a, b]
-      let arm := arms a b true
-      let n := arm.size
-      let ok := (Array.range n).map fun i => (Array.range n).map fun j =>
-        possible cyc (ends ++ arm[i]! ++ arm[j]!)
-      ans := visit arm ok a b ends 5 #[] 0 0 ans
-  return ans
+  ((List.range 5).flatMap fun a => (List.range 5).flatMap fun b => pointWordsAt cyc a b).toArray
 
 def lineWords : Array Word := Id.run do
   let D := mkDiagram 21 theta 2
