@@ -31,6 +31,25 @@ python3 thin/grid_path_closure.py
 [Grid checker](thin/grid_path_closure.py) ·
 [Replay log with separate model controls](thin/apartment_compatibility.log)
 
+### Direct replay in C++
+
+The [individual line count](thin/apartment_direct.md) checks the same
+mathematical obstruction without building the matrix. The two experiments
+give a required sum of 3,000,000,000. Scoring every candidate line gives
+an upper bound of 20,498,400. The [grid replay](thin/grid_direct.cpp)
+checks all 19,683 labelled words individually. These two programs use
+only the standard library and the [weight table](thin/apartment_weights.txt).
+
+~~~sh
+g++ -std=c++17 -O3 thin/apartment_direct.cpp -o /tmp/apartment_direct
+/tmp/apartment_direct < thin/apartment_weights.txt
+g++ -std=c++20 -O3 thin/grid_direct.cpp -o /tmp/grid_direct
+/tmp/grid_direct
+~~~
+
+[Line checker](thin/apartment_direct.cpp) · [Line output](thin/apartment_direct.log) ·
+[Grid output](thin/grid_direct.log)
+
 The sections below record other approaches. Earlier notes describe the
 status at the time they were written. The proof above is independent of
 the reversal estimates, the alternating-form criterion and the binary

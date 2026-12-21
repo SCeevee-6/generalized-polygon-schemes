@@ -1,0 +1,8 @@
+Point diagram: 44205 words, 2352200 triples before pruning.
+42155 supported words, 2110720 surviving triples.
+Largest individual line score: 3288
+Line diagram: 756 words, 9007 triples before pruning.
+753 supported words, 8982 surviving triples.
+Largest individual line score: 3720
+Required total: 3000000000. Upper bound: 20498400.
+An opposite-line pair admits a seventh point.

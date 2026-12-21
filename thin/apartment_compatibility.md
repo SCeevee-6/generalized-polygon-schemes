@@ -8,7 +8,7 @@ The new step proves that some pair of opposite lines has a seventh point in the 
 
 The key is to count an apartment together with **one additional line, retaining the three complete distance vectors of its points**. We count this same object by completing the paths between a pair of opposite points and by completing the paths between a pair of opposite lines. It is important to retain which distances occur together on a single point of the additional line.
 
-The calculation uses no symmetry hypothesis on the octagon, no parity assumption on traces, no opposition rank bound and no model data. Two finite checks are needed, one for the seventh point and one for the grid. The example checks are separate.
+The calculation uses no symmetry hypothesis on the octagon, no parity assumption on traces, no opposition rank bound and no model data. Two finite checks are needed, one for the seventh point and one for the grid. The example checks are separate. A [second verification in C++](apartment_direct.md) gives a direct weighted count for the first step and tests all 19,683 labelled grid assignments for the second. The two implementations share the mathematical argument and the discovery data.
 
 ## 1. Two ways of sampling the same apartment
 
@@ -44,7 +44,7 @@ $$
 $$
 A seventh point has distance three from all six members of $S$. Suppose **every** opposite-line pair has no seventh point. We will exclude just those point profiles on the line diagram. No exclusions of this kind are made on the point diagram.
 
-For background on the metrics, the core points in either diagram have their distances along the paths. The shortest displayed walks between core points have incidence length at most eight. All missing third points and their distances may be filled in using the rule $h,h+1,h+1$. Equivalently use the point Gram matrix $G_{ab}=(-2)^{4-d(a,b)}$. For completeness, if $C$ is point adjacency, the intersection array is $\{10,8,8,8;1,1,1,5\}$ by projection and girth. It gives $CG=-5G$. The distance matrices are $I,C,C_2=C^2-C-10I,C_3=(C-I)C_2-8C,C_4=\mathbf1\mathbf1^t-I-C-C_2-C_3$. On the image of $G$ they act by $1,-5,20,-80,64$, respectively. Hence $G^2=360G$, so $G$ is positive semidefinite. The line sum of its three vectors has norm zero. This proves the use of negative sums to fill in the third vectors in the two existing diagram enumerators.
+For background on the metrics, the core points in either diagram have their distances along the paths. The shortest displayed walks between core points have incidence length at most eight. All missing third points and their distances may be filled in using the rule $h,h+1,h+1$. Equivalently use the point Gram matrix $G_{ab}=(-2)^{4-d(a,b)}$. For completeness, if $C$ is point adjacency, the intersection array is $\{10,8,8,8;1,1,1,5\}$ by projection and girth. It gives $CG=-5G$. The distance matrices are $I,C,C_2=C^2-C-10I,C_3=(C-I)C_2-8C,C_4=\mathbf1\mathbf1^t-I-C-C_2-C_3$. On the image of $G$ they act by $1,-5,20,-80,64$, respectively. Hence $G^2=360G$, so $G$ is positive semidefinite. The sum of the three vectors on a line has squared norm $3\cdot16-6\cdot8=0$. This proves the use of negative sums to fill in the third vectors in the two existing diagram enumerators.
 
 ## 3. Necessary local equations
 
@@ -122,7 +122,7 @@ We give the details of the interface with the [grid argument](opposite_seed.md) 
 
 For two points at distance three, the unique point at distance two from both is the third point on the middle line of their geodesic. Indeed the three geodesic lengths in incidence distance are $6,4,4$, and their union is a tree by girth. In particular at most two mutually distance-three points can be at distance two from any one point, since their paths must start on the same line and use distinct next points.
 
-Let the seventh point be adjacent to $t_i$. The third point of their line is at distance two from both other tips, so it is on the middle line $M$ of their geodesic. Hence all three $t_j$ are at incidence distance three from $M$ with distinct projections. The joining line at $t_j$ is different from $C_j$ because $l_j,r_j$ are at distance four from the other tips. The three rows $A,B,M$ and columns $C_1,C_2,C_3$ are now at line distance two across the two families. Each uses its three different points for the three connections. Within a family the lines are opposite by the nonbacktracking paths through a line of the other family. The unused points on the nine joining lines form a grid of nine mutually distance-three tips, by the same six-point computation on each pair of rows. Each row and each column is a center of the corresponding three tips, meaning a line at incidence distance three from each.
+Let the seventh point be adjacent to $t_i$. The third point of their line is at distance two from both other tips, so it is on the middle line $M$ of their geodesic. Hence all three $t_j$ are at incidence distance three from $M$ with distinct projections. The two projections of the other tips on $M$ are the points of their geodesic on $M$. Its third point is the projection of $t_i$, since $t_i$ has distance three from both other tips. The joining line at $t_j$ is different from $C_j$ because $l_j,r_j$ are at distance four from the other tips. Also $M$ differs from $A$ and $B$, which have incidence distance five from each $t_j$. The three rows $A,B,M$ and columns $C_1,C_2,C_3$ are now at line distance two across the two families. Each uses its three different points for the three connections. Within a family the lines are opposite by the nonbacktracking paths through a line of the other family. The unused points on the nine joining lines form a grid of nine mutually distance-three tips, by the same six-point computation on each pair of rows. Each row and each column is a center of the corresponding three tips, meaning a line at incidence distance three from each.
 
 **A centered transversal.** The nine tip vectors sum to zero, since their squared sum is $9\cdot16-9\cdot8\cdot2=0$. On a line through a tip let $a,b$ count geodesics to the other tips via the two other points. Those points see the remaining tips at distances $2,3,4$ with counts $a,b,8-a-b$ or the swapped counts. Pairing with the zero sum gives $a=b$, and the preceding middle-line fact gives $a\le2$. Two targets through the same next point give a centered triple, and conversely. The joining line accounts for the four row and column companions. The four other targets therefore use either one other line with two through each point or two other lines with one through each point. Each additional centered triple must be a transversal, since a row or column already has its full complement of three tips.
 
@@ -147,6 +147,8 @@ From the repository root with Python 3.10 or later, NumPy, SciPy and assertions 
 python3 thin/apartment_compatibility.py --audit
 python3 thin/grid_path_closure.py
 ~~~
+
+Alternatively [the direct replay](apartment_direct.md) uses C++ and a plain text weight table. It scores 2,110,720 and 8,982 named line profiles respectively, and checks each labelled grid assignment.
 
 For optional controls on the supplied example run
 
