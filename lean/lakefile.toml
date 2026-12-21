@@ -2,3 +2,6 @@ name = "go24"
 defaultTargets = ["GO24"]
 [[lean_lib]]
 name = "GO24"
+[[lean_exe]]
+name = "check"
+root = "CheckMain"

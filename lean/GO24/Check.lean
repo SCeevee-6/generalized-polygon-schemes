@@ -1,0 +1,409 @@
+import Std
+import GO24.CheckData
+
+/-! Computable port of thin/apartment_direct.cpp, kept line for line so the
+two programs can be compared. Words are arrays of point distances (in units
+of two incidence steps). `run point` returns a validity flag (every C++
+assertion holds) and the largest individual line score. -/
+namespace GO24.Check
+open Std
+
+abbrev Tri := Nat × Nat × Nat
+
+def parseInt (s : String) : Int :=
+  if s.startsWith "-" then -((s.drop 1).toNat! : Int) else (s.toNat! : Int)
+
+def fields (l : String) : List String := (l.splitOn " ").filter (· ≠ "")
+
+def pairsOf : List String → Array (Nat × Int)
+  | a :: b :: r => #[(a.toNat!, parseInt b)] ++ pairsOf r
+  | _ => #[]
+
+def anchor : Int := parseInt ((weightsText.splitOn "\n").headD "").trim
+
+def rowsOf (tag : String) : Array (String × Array (Nat × Int)) :=
+  ((weightsText.splitOn "\n").filterMap fun l => match fields l with
+    | t :: w :: rest => if t == tag then some (w, pairsOf rest) else none
+    | _ => none).toArray
+
+def pRows := rowsOf "P"
+def lRows := rowsOf "L"
+def tRows : Array (Nat × Nat × Nat × Int) :=
+  ((weightsText.splitOn "\n").filterMap fun l => match fields l with
+    | ["T", a, b, c, v] => some (a.toNat!, b.toNat!, c.toNat!, parseInt v)
+    | _ => none).toArray
+
+abbrev Word := Array Nat
+
+def third (x y : Nat) : Option Nat :=
+  if x + 1 < y || y + 1 < x then none
+  else if x == y then (if x == 0 then none else some (x - 1))
+  else some (max x y)
+
+def min3 (a b c : Nat) : Nat := min (min a b) c
+def max3 (a b c : Nat) : Nat := max (max a b) c
+
+def fan (n : Nat) : Array Tri := Id.run do
+  let mut ls : Array Tri := #[]
+  for i in [0:n] do
+    let a := 2 + 7 * i
+    ls := ls.push (0, a, a+3) |>.push (a, a+1, a+4) |>.push (a+1, a+2, a+5)
+      |>.push (a+2, 1, a+6)
+  return ls
+
+def theta : Array Tri := Id.run do
+  let mut ls : Array Tri := #[(0, 7, 14), (3, 10, 17)]
+  for a in [0, 7, 14] do
+    for i in [a:a+3] do
+      ls := ls.push (i, i+1, i+4)
+  return ls
+
+/-- Distances to point vertices, doubled, then distances to line vertices. -/
+def heights (x : Word) (lines : Array Tri) : Array Nat := Id.run do
+  let mut v := x.map (2 * ·)
+  for (a, b, c) in lines do
+    v := v.push (1 + min3 v[a]! v[b]! v[c]!)
+  return v
+
+structure Diagram where
+  n : Nat
+  lines : Array Tri
+  d : Array (Array Nat)
+  ok : Bool
+
+def set2 (d : Array (Array Nat)) (i j v : Nat) : Array (Array Nat) :=
+  d.modify i (·.set! j v)
+
+def mkDiagram (n : Nat) (lines : Array Tri) (fs : Nat) : Diagram := Id.run do
+  let m := n + lines.size
+  let mut d : Array (Array Nat) := Array.replicate m (Array.replicate m 100)
+  for i in [0:n] do d := set2 d i i 0
+  for (a, b, c) in lines do
+    for i in [a, b, c] do
+      for j in [a, b, c] do
+        if i != j then d := set2 d i j 1
+  for k in [0:n] do
+    for i in [0:n] do
+      for j in [0:n] do
+        let v := d[i]![k]! + d[k]![j]!
+        if v < d[i]![j]! then d := set2 d i j v
+  let mut core := Array.replicate n true
+  for j in [fs:lines.size] do core := core.set! lines[j]!.2.2 false
+  let mut ok := true
+  for flag in [true, false] do
+    for i in [0:n] do
+      if core[i]! == flag then
+        for j in [fs:lines.size] do
+          let (a, b, c) := lines[j]!
+          match third d[i]![a]! d[i]![b]! with
+          | some r =>
+            if r ≤ 4 then
+              d := set2 d c i r
+              d := set2 d i c r
+            else ok := false
+          | none => ok := false
+  for i in [0:n] do
+    for j in [0:n] do
+      d := set2 d i j (2 * d[i]![j]!)
+  for i in [0:m] do
+    for j in [n:m] do
+      let (a, b, c) := lines[j - n]!
+      let v := if i == j then 0 else 1 + min3 d[i]![a]! d[i]![b]! d[i]![c]!
+      d := set2 d i j v
+      d := set2 d j i v
+  return ⟨n, lines, d, ok⟩
+
+def absDiff (a b : Nat) : Nat := if a ≤ b then b - a else a - b
+
+def possible (D : Diagram) (x : Word) : Bool := Id.run do
+  let h := heights x D.lines
+  let m := h.size
+  let mut incoming := Array.replicate D.n 0
+  for j in [D.n:m] do
+    let (a, b, c) := D.lines[j - D.n]!
+    for i in [a, b, c] do
+      if h[i]! < 8 && h[j]! < h[i]! then
+        incoming := incoming.modify i (· + 1)
+        if incoming[i]! > 1 then return false
+  for i in [0:m] do
+    for j in [0:i] do
+      let dij := D.d[i]![j]!
+      if h[i]! + h[j]! < dij || absDiff h[i]! h[j]! > dij then return false
+      for k in [0:j] do
+        let a := h[i]! + D.d[j]![k]!
+        let b := h[j]! + D.d[i]![k]!
+        let c := h[k]! + D.d[i]![j]!
+        if min3 (a+b) (b+c) (c+a) < 16 then
+          let z := max3 a b c
+          let cnt := (if a == z then 1 else 0) + (if b == z then 1 else 0) +
+            (if c == z then 1 else 0)
+          if cnt < 2 then return false
+  return true
+
+/-- All fillings of one arm, including its spare points. -/
+def arms (a b : Nat) (point : Bool) : Array Word := Id.run do
+  let mut out : Array Word := #[]
+  for i in [0:5] do
+    for j in [0:5] do
+      for k in [0:(if point then 5 else 1)] do
+        let v : Word := if point then #[a, i, j, k, b] else #[a, i, j, b]
+        let mut x : Word := if point then #[i, j, k] else v
+        let mut good := true
+        for t in [1:v.size] do
+          if good then
+            match third v[t-1]! v[t]! with
+            | some r => x := x.push r
+            | none => good := false
+        if x.size == 7 then out := out.push x
+  return out
+
+def ofDigits (s : String) : Word := (s.toList.map fun c => c.toNat - '0'.toNat).toArray
+
+/-- Depth-first choice of five arms, as `visit` in the C++ source. -/
+def visit (arm : Array Word) (ok : Array (Array Bool)) (a b : Nat) (ends : Word) :
+    Nat → Array Nat → Nat → Nat → Array Word → Array Word
+  | 0, choice, left, right, acc =>
+    if (0 < a && a < 4 && left != 1) || (0 < b && b < 4 && right != 1) then acc
+    else acc.push (choice.foldl (fun w i => w ++ arm[i]!) ends)
+  | fuel+1, choice, left, right, acc => Id.run do
+    let mut acc := acc
+    for i in [0:arm.size] do
+      if choice.all (fun j => ok[j]![i]!) then
+        let ai := arm[i]!
+        acc := visit arm ok a b ends fuel (choice.push i)
+          (left + (if ai[0]! ≤ a then 1 else 0)) (right + (if ai[2]! ≤ b then 1 else 0)) acc
+    return acc
+
+def pointWords : Array Word := Id.run do
+  let cyc := mkDiagram 16 (fan 2) 0
+  let mut ans : Array Word := #[]
+  for a in [0:5] do
+    for b in [0:5] do
+      let ends : Word := #[a, b]
+      let arm := arms a b true
+      let n := arm.size
+      let ok := (Array.range n).map fun i => (Array.range n).map fun j =>
+        possible cyc (ends ++ arm[i]! ++ arm[j]!)
+      ans := visit arm ok a b ends 5 #[] 0 0 ans
+  return ans
+
+def lineWords : Array Word := Id.run do
+  let D := mkDiagram 21 theta 2
+  let mut ends : Array (Array Nat) := #[]
+  for a in [0:4] do
+    for i in [0:3] do
+      ends := ends.push ((#[a+1, a+1, a+1] : Array Nat).set! i a)
+  let mut ans : Array Word := #[]
+  for A in ends do
+    for B in ends do
+      let u := arms A[0]! B[0]! false
+      let v := arms A[1]! B[1]! false
+      let w := arms A[2]! B[2]! false
+      for i in u do
+        for j in v do
+          for k in w do
+            let x := i ++ j ++ k
+            let seventh := [4, 6, 11, 13, 18, 20].all fun t => x[t]! == 3
+            if !seventh && possible D x then ans := ans.push x
+  return ans
+
+structure Observer where
+  i : Nat
+  j : Nat
+  k : Nat
+  inward : Array UInt64
+
+def triples (words : Array Word) (lines : Array Tri) : Array Observer × Bool := Id.run do
+  let n := words.size
+  let m := words[0]!.size
+  let mut index : HashMap Word Nat := {}
+  for i in [0:n] do index := index.insert words[i]! i
+  let unique := index.size == n
+  let h := words.map fun w => heights w lines
+  let mut out : Array Observer := #[]
+  for i in [0:n] do
+    let wi := words[i]!
+    for j in [i:n] do
+      let wj := words[j]!
+      let mut z : Word := Array.mkEmpty m
+      let mut full := true
+      for t in [0:m] do
+        match third wi[t]! wj[t]! with
+        | some r => z := z.push r
+        | none => full := false; break
+      if full then
+        match index.get? z with
+        | some k =>
+          if j ≤ k then
+            let ids := #[i, j, k]
+            let mut inward : Array UInt64 := #[0, 0, 0]
+            let mut good := true
+            for a in [0:h[i]!.size] do
+                let x := h[i]![a]!
+                let y := h[j]![a]!
+                let w := h[k]![a]!
+                let d := if x == 1 && y == 1 && w == 1 then 0 else min3 x y w + 1
+                let below := (if x < d then 1 else 0) + (if y < d then 1 else 0) +
+                  (if w < d then 1 else 0)
+                let need := if d == 0 then 0 else if d == 8 then 3 else 1
+                if d > 8 || below != need then good := false; break
+                else
+                  for r in [0:3] do
+                    let e := h[ids[r]!]![a]!
+                    if d < e && e < 8 then
+                      inward := inward.modify r (· ||| ((1 : UInt64) <<< a.toUInt64))
+            if good then out := out.push ⟨i, j, k, inward⟩
+        | none => pure ()
+  return (out, unique)
+
+/-- Five lines through a point; each active target is covered by exactly one. -/
+def cover (sets : Array UInt64) : UInt64 → Nat → Nat → Bool
+  | rem, slots, fuel =>
+    if rem == 0 then slots == 0 || (sets.size > 0 && sets[0]! == 0)
+    else if slots == 0 then false
+    else match fuel with
+      | 0 => false
+      | fuel+1 =>
+        let bit := rem &&& (0 - rem)
+        sets.any fun s => (s &&& bit) != 0 && (s &&& rem) == s &&
+          cover sets (rem ^^^ s) (slots - 1) fuel
+
+def dedupSorted (xs : Array UInt64) : Array UInt64 :=
+  let s := xs.qsort (· < ·)
+  s.foldl (fun acc x => if acc.size > 0 && acc.back! == x then acc else acc.push x) #[]
+
+/-- Iterated pruning; returns survivors and whether a fixed point was reached. -/
+def prune (words : Array Word) (lines : Array Tri) (all : Array Observer) :
+    Array Observer × Nat × Bool := Id.run do
+  let n := words.size
+  let active : Array UInt64 := words.map fun w => Id.run do
+    let h := heights w lines
+    let mut s : UInt64 := 0
+    for a in [0:h.size] do
+      if 0 < h[a]! && h[a]! < 8 then s := s ||| ((1 : UInt64) <<< a.toUInt64)
+    return s
+  let mut all := all
+  for _ in [0:200] do
+    let mut choices : Array (Array UInt64) := Array.replicate n #[]
+    for H in all do
+      choices := choices.modify H.i (·.push H.inward[0]!)
+      choices := choices.modify H.j (·.push H.inward[1]!)
+      choices := choices.modify H.k (·.push H.inward[2]!)
+    let bad : Array Bool := (Array.range n).map fun i =>
+      !cover (dedupSorted choices[i]!) active[i]! 5 6
+    let kept := all.filter fun H => !(bad[H.i]! || bad[H.j]! || bad[H.k]!)
+    if kept.size == all.size then
+      return (all, n - (bad.filter id).size, true)
+    all := kept
+  return (all, 0, false)
+
+def perms : Nat → List (List Nat)
+  | 0 => [[]]
+  | n+1 => (perms n).flatMap fun p =>
+      (List.range (n+1)).map fun i => p.take i ++ [n] ++ p.drop i
+
+/-- Expand the compact weight rows over arm permutations (and flips for lines). -/
+def weightTable (point : Bool) : HashMap Word (Array Int) × Bool := Id.run do
+  let rows := if point then pRows else lRows
+  let size := if point then 37 else 21
+  let narm := if point then 5 else 3
+  let off := if point then 2 else 0
+  let mut tab : HashMap Word (Array Int) := {}
+  let mut ok := true
+  for (s, pairs) in rows do
+    let word := ofDigits s
+    if word.size != size then ok := false
+    let mut w : Array Int := Array.replicate 57 (0 : Int)
+    for (a, v) in pairs do
+      if a < (if point then 57 else 21) then w := w.set! a v else ok := false
+    for pi in perms narm do
+      for flip in (if point then [0] else [0, 1]) do
+        let mut g : Array Nat := Array.range 57
+        for i in [0:narm] do
+          for j in [0:7] do
+            let t := if flip == 1 then (if j < 4 then 3 - j else 10 - j) else j
+            g := g.set! (off + 7*i + j) (off + 7*pi[i]! + t)
+          if point then
+            for j in [0:4] do g := g.set! (37 + 4*i + j) (37 + 4*pi[i]! + j)
+        let name : Word := (Array.range word.size).map fun j => word[g[j]!]!
+        let old := (tab.get? name).getD (Array.replicate 57 (0 : Int))
+        let new := (Array.range 57).map fun j =>
+          old[j]! + (if point then (1 : Int) else 10) * w[g[j]!]!
+        tab := tab.insert name new
+  return (tab, ok)
+
+def patterns : HashMap (Nat × Nat × Nat) Int :=
+  tRows.foldl (fun m (a, b, c, v) => m.insert (a, b, c) v) {}
+
+def cycles (point : Bool) : Array (Array Nat) := Id.run do
+  let n := if point then 5 else 3
+  let mut r : Array (Array Nat) := #[]
+  for i in [0:n] do
+    for j in [0:n] do
+      if i != j then
+        let a := 7*i
+        let b := 7*j
+        if point then r := r.push #[0, a+2, a+3, a+4, 1, b+4, b+3, b+2]
+        else
+          r := r.push #[a, a+1, a+2, a+3, b+3, b+2, b+1, b]
+          r := r.push #[a+3, a+2, a+1, a, b, b+1, b+2, b+3]
+  return r
+
+def sort3 (a b c : Nat) : Nat × Nat × Nat :=
+  let l := #[a, b, c].qsort (· < ·)
+  (l[0]!, l[1]!, l[2]!)
+
+structure Report where
+  words : Nat
+  rawTriples : Nat
+  supported : Nat
+  surviving : Nat
+  largest : Int
+  valid : Bool
+deriving Repr
+
+def run (point : Bool) : Report := Id.run do
+  let words := if point then pointWords else lineWords
+  let lines := if point then fan 5 else theta
+  let tl : Array Tri := if point then lines else #[]
+  let (raw, unique) := triples words tl
+  let (all, supported, fixed) := prune words tl raw
+  let (tab, wok) := weightTable point
+  let marked := cycles point
+  let mut valid := unique && fixed && wok && (anchor == 5000000) &&
+    (mkDiagram 16 (fan 2) 0).ok && (mkDiagram 21 theta 2).ok
+  let mut base : Array Int := #[]
+  let mut beta : Array (Array Int) := #[]
+  let mut row : Array (Array Nat) := #[]
+  for x in words do
+    let h := heights x tl
+    let v := (tab.get? x).getD (Array.replicate 57 (0 : Int))
+    let mut c : Int := if point && x[0]! == 0 then 120 * anchor else 0
+    for j in [0:57] do
+      if v[j]! != 0 then
+        if !(j < h.size && 0 < h[j]! && h[j]! < 8) then valid := false
+        c := c - v[j]!
+    base := base.push c
+    beta := beta.push v
+    row := row.push (marked.map fun cyc => cyc.foldl (fun t k => 10*t + x[k]!) 0)
+  let mut largest : Option Int := none
+  for H in all do
+    let ids := #[H.i, H.j, H.k]
+    let mut score : Int := 0
+    for r in [0:3] do
+      let i := ids[r]!
+      score := score + base[i]!
+      for a in [0:57] do
+        if (H.inward[r]! >>> a.toUInt64) &&& 1 == 1 then
+          score := score + 5 * beta[i]![a]!
+    for t in [0:marked.size] do
+      let key := sort3 row[H.i]![t]! row[H.j]![t]! row[H.k]![t]!
+      match patterns.get? key with
+      | some p => score := score + (if point then 600 else -1000) * p
+      | none => pure ()
+    largest := some (match largest with | some l => max l score | none => score)
+  match largest with
+  | some l => return ⟨words.size, raw.size, supported, all.size, l, valid⟩
+  | none => return ⟨words.size, raw.size, supported, all.size, 0, false⟩
+
+end GO24.Check

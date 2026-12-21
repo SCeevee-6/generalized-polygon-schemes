@@ -64,3 +64,41 @@ triangle and four-vertex tests), and (b) the bound on each of roughly 44,000
 point profiles and 750 line profiles. Part (b) is beyond kernel `decide` at
 this size without a reflective checker; using `native_decide` would add the
 compiler to the trusted base and must be stated explicitly if chosen.
+
+## Second implementation of the local certificate in Lean
+
+`GO24/Check.lean` ports `thin/apartment_direct.cpp` to computable Lean, one
+function per C++ function, in the same order. `GO24/CheckData.lean` embeds
+`thin/apartment_weights.txt` verbatim as a string, which is parsed at run time.
+Run `lake build check && ./.lake/build/bin/check`; the run takes about six
+minutes on one core. Its output matches the C++ program in every count:
+
+| | words | triples before pruning | supported words | surviving triples | largest score |
+| --- | --- | --- | --- | --- | --- |
+| point side | 44,205 | 2,352,200 | 42,155 | 2,110,720 | 3,288 |
+| line side | 756 | 9,007 | 753 | 8,982 | 3,720 |
+
+All C++ assertions hold (`valid := true` on both sides), and
+2925·(3288+3720) = 20,498,400 < 3,000,000,000. The executable exits with
+status 0 only if all of this holds.
+
+This is a second implementation, not a proof. Lean compiles and runs the code
+but does not reason about it. `GO24/CheckSound.lean` begins the bridge from
+the checker to `Geometry`:
+
+* `third_eq`: the checker's projection rule equals `Geometry.third`, so
+  `Geometry.triple` and `completeProfile` apply to it.
+* `treeTest`: the four-vertex test in `possible` is exactly `Geometry.Tree`,
+  so `Geometry.four` shows that a real configuration passes it.
+
+Both lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`.
+Still open for `LocalCertificate`: (1) every observer configuration in a
+geometry produces an enumerated word that passes `possible`, using
+`third_eq`, `treeTest`, `Geometry.four` and the incoming-edge rule
+(`uniqueDown`); (2) a real observer triple survives `prune`, because the five
+lines at each point realize an exact cover; (3) the checker's score of a
+surviving triple equals `ps`/`ls` in `Counting.lean` for the weight that the
+table defines; (4) evaluating `run` inside Lean. Kernel reduction of about
+10⁹ steps is not practical, so (4) needs either a much smaller certificate or
+`native_decide`. The latter adds the compiler to the trusted base, and that
+must be stated alongside any result that uses it.
