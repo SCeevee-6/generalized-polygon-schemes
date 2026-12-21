@@ -45,7 +45,7 @@ def max3 (a b c : Nat) : Nat := max (max a b) c
 
 def fan (n : Nat) : Array Tri := Id.run do
   let mut ls : Array Tri := #[]
-  for i in [0:n] do
+  for i in List.range (n) do
     let a := 2 + 7 * i
     ls := ls.push (0, a, a+3) |>.push (a, a+1, a+4) |>.push (a+1, a+2, a+5)
       |>.push (a+2, 1, a+6)
@@ -54,16 +54,13 @@ def fan (n : Nat) : Array Tri := Id.run do
 def theta : Array Tri := Id.run do
   let mut ls : Array Tri := #[(0, 7, 14), (3, 10, 17)]
   for a in [0, 7, 14] do
-    for i in [a:a+3] do
+    for i in [a, a+1, a+2] do
       ls := ls.push (i, i+1, i+4)
   return ls
 
 /-- Distances to point vertices, doubled, then distances to line vertices. -/
-def heights (x : Word) (lines : Array Tri) : Array Nat := Id.run do
-  let mut v := x.map (2 * ·)
-  for (a, b, c) in lines do
-    v := v.push (1 + min3 v[a]! v[b]! v[c]!)
-  return v
+def heights (x : Word) (lines : Array Tri) : Array Nat :=
+  x.map (2 * ·) ++ lines.map fun (a, b, c) => 1 + min3 (2 * x[a]!) (2 * x[b]!) (2 * x[c]!)
 
 structure Diagram where
   n : Nat
@@ -77,23 +74,23 @@ def set2 (d : Array (Array Nat)) (i j v : Nat) : Array (Array Nat) :=
 def mkDiagram (n : Nat) (lines : Array Tri) (fs : Nat) : Diagram := Id.run do
   let m := n + lines.size
   let mut d : Array (Array Nat) := Array.replicate m (Array.replicate m 100)
-  for i in [0:n] do d := set2 d i i 0
-  for (a, b, c) in lines do
+  for i in List.range n do d := set2 d i i 0
+  for (a, b, c) in lines.toList do
     for i in [a, b, c] do
       for j in [a, b, c] do
         if i != j then d := set2 d i j 1
-  for k in [0:n] do
-    for i in [0:n] do
-      for j in [0:n] do
+  for k in List.range n do
+    for i in List.range n do
+      for j in List.range n do
         let v := d[i]![k]! + d[k]![j]!
         if v < d[i]![j]! then d := set2 d i j v
   let mut core := Array.replicate n true
-  for j in [fs:lines.size] do core := core.set! lines[j]!.2.2 false
+  for j in (List.range (lines.size - fs)).map (· + fs) do core := core.set! lines[j]!.2.2 false
   let mut ok := true
   for flag in [true, false] do
-    for i in [0:n] do
+    for i in List.range n do
       if core[i]! == flag then
-        for j in [fs:lines.size] do
+        for j in (List.range (lines.size - fs)).map (· + fs) do
           let (a, b, c) := lines[j]!
           match third d[i]![a]! d[i]![b]! with
           | some r =>
@@ -102,11 +99,11 @@ def mkDiagram (n : Nat) (lines : Array Tri) (fs : Nat) : Diagram := Id.run do
               d := set2 d i c r
             else ok := false
           | none => ok := false
-  for i in [0:n] do
-    for j in [0:n] do
+  for i in List.range n do
+    for j in List.range n do
       d := set2 d i j (2 * d[i]![j]!)
-  for i in [0:m] do
-    for j in [n:m] do
+  for i in List.range m do
+    for j in (List.range (m - n)).map (· + n) do
       let (a, b, c) := lines[j - n]!
       let v := if i == j then 0 else 1 + min3 d[i]![a]! d[i]![b]! d[i]![c]!
       d := set2 d i j v
@@ -115,41 +112,42 @@ def mkDiagram (n : Nat) (lines : Array Tri) (fs : Nat) : Diagram := Id.run do
 
 def absDiff (a b : Nat) : Nat := if a ≤ b then b - a else a - b
 
-def possible (D : Diagram) (x : Word) : Bool := Id.run do
-  let h := heights x D.lines
-  let m := h.size
-  let mut incoming := Array.replicate D.n 0
-  for j in [D.n:m] do
-    let (a, b, c) := D.lines[j - D.n]!
-    for i in [a, b, c] do
-      if h[i]! < 8 && h[j]! < h[i]! then
-        incoming := incoming.modify i (· + 1)
-        if incoming[i]! > 1 then return false
-  for i in [0:m] do
-    for j in [0:i] do
-      let dij := D.d[i]![j]!
-      if h[i]! + h[j]! < dij || absDiff h[i]! h[j]! > dij then return false
-      for k in [0:j] do
-        let a := h[i]! + D.d[j]![k]!
-        let b := h[j]! + D.d[i]![k]!
-        let c := h[k]! + D.d[i]![j]!
-        if min3 (a+b) (b+c) (c+a) < 16 then
-          let z := max3 a b c
-          let cnt := (if a == z then 1 else 0) + (if b == z then 1 else 0) +
-            (if c == z then 1 else 0)
-          if cnt < 2 then return false
-  return true
+/-- The branch test: in a short closed tour the largest sum is attained twice. -/
+def fourOK (a b c : Nat) : Bool :=
+  !(min3 (a+b) (b+c) (c+a) < 16) ||
+    (let z := max3 a b c
+     decide ((if a == z then 1 else 0) + (if b == z then 1 else 0) + (if c == z then 1 else 0) ≥ 2))
+
+def onLine (t : Tri) (i : Nat) : Bool := t.1 == i || t.2.1 == i || t.2.2 == i
+
+/-- At most one line through a point at distance below 8 descends. -/
+def incomingOK (D : Diagram) (h : Nat → Nat) : Bool :=
+  (List.range D.n).all fun i =>
+    decide (((List.range D.lines.size).filter fun j =>
+      onLine D.lines[j]! i && decide (h i < 8) && decide (h (D.n + j) < h i)).length ≤ 1)
+
+def pairsOK (D : Diagram) (h : Nat → Nat) : Bool :=
+  (List.range (D.n + D.lines.size)).all fun i => (List.range i).all fun j =>
+    decide (D.d[i]![j]! ≤ h i + h j) && decide (absDiff (h i) (h j) ≤ D.d[i]![j]!) &&
+    (List.range j).all fun k =>
+      fourOK (h i + D.d[j]![k]!) (h j + D.d[i]![k]!) (h k + D.d[i]![j]!)
+
+def possibleH (D : Diagram) (h : Nat → Nat) : Bool := incomingOK D h && pairsOK D h
+
+def possible (D : Diagram) (x : Word) : Bool :=
+  let hs := heights x D.lines
+  possibleH D fun i => hs[i]!
 
 /-- All fillings of one arm, including its spare points. -/
 def arms (a b : Nat) (point : Bool) : Array Word := Id.run do
   let mut out : Array Word := #[]
-  for i in [0:5] do
-    for j in [0:5] do
-      for k in [0:(if point then 5 else 1)] do
+  for i in List.range (5) do
+    for j in List.range (5) do
+      for k in List.range ((if point then 5 else 1)) do
         let v : Word := if point then #[a, i, j, k, b] else #[a, i, j, b]
         let mut x : Word := if point then #[i, j, k] else v
         let mut good := true
-        for t in [1:v.size] do
+        for t in (List.range (v.size - 1)).map (· + 1) do
           if good then
             match third v[t-1]! v[t]! with
             | some r => x := x.push r
@@ -167,7 +165,7 @@ def visit (arm : Array Word) (ok : Array (Array Bool)) (a b : Nat) (ends : Word)
     else acc.push (choice.foldl (fun w i => w ++ arm[i]!) ends)
   | fuel+1, choice, left, right, acc => Id.run do
     let mut acc := acc
-    for i in [0:arm.size] do
+    for i in List.range (arm.size) do
       if choice.all (fun j => ok[j]![i]!) then
         let ai := arm[i]!
         acc := visit arm ok a b ends fuel (choice.push i)
@@ -177,8 +175,8 @@ def visit (arm : Array Word) (ok : Array (Array Bool)) (a b : Nat) (ends : Word)
 def pointWords : Array Word := Id.run do
   let cyc := mkDiagram 16 (fan 2) 0
   let mut ans : Array Word := #[]
-  for a in [0:5] do
-    for b in [0:5] do
+  for a in List.range (5) do
+    for b in List.range (5) do
       let ends : Word := #[a, b]
       let arm := arms a b true
       let n := arm.size
@@ -190,8 +188,8 @@ def pointWords : Array Word := Id.run do
 def lineWords : Array Word := Id.run do
   let D := mkDiagram 21 theta 2
   let mut ends : Array (Array Nat) := #[]
-  for a in [0:4] do
-    for i in [0:3] do
+  for a in List.range (4) do
+    for i in List.range (3) do
       ends := ends.push ((#[a+1, a+1, a+1] : Array Nat).set! i a)
   let mut ans : Array Word := #[]
   for A in ends do
@@ -217,17 +215,17 @@ def triples (words : Array Word) (lines : Array Tri) : Array Observer × Bool :=
   let n := words.size
   let m := words[0]!.size
   let mut index : HashMap Word Nat := {}
-  for i in [0:n] do index := index.insert words[i]! i
+  for i in List.range (n) do index := index.insert words[i]! i
   let unique := index.size == n
   let h := words.map fun w => heights w lines
   let mut out : Array Observer := #[]
-  for i in [0:n] do
+  for i in List.range (n) do
     let wi := words[i]!
-    for j in [i:n] do
+    for j in (List.range (n - i)).map (· + i) do
       let wj := words[j]!
       let mut z : Word := Array.mkEmpty m
       let mut full := true
-      for t in [0:m] do
+      for t in List.range (m) do
         match third wi[t]! wj[t]! with
         | some r => z := z.push r
         | none => full := false; break
@@ -238,7 +236,7 @@ def triples (words : Array Word) (lines : Array Tri) : Array Observer × Bool :=
             let ids := #[i, j, k]
             let mut inward : Array UInt64 := #[0, 0, 0]
             let mut good := true
-            for a in [0:h[i]!.size] do
+            for a in List.range (h[i]!.size) do
                 let x := h[i]![a]!
                 let y := h[j]![a]!
                 let w := h[k]![a]!
@@ -248,7 +246,7 @@ def triples (words : Array Word) (lines : Array Tri) : Array Observer × Bool :=
                 let need := if d == 0 then 0 else if d == 8 then 3 else 1
                 if d > 8 || below != need then good := false; break
                 else
-                  for r in [0:3] do
+                  for r in List.range (3) do
                     let e := h[ids[r]!]![a]!
                     if d < e && e < 8 then
                       inward := inward.modify r (· ||| ((1 : UInt64) <<< a.toUInt64))
@@ -279,11 +277,11 @@ def prune (words : Array Word) (lines : Array Tri) (all : Array Observer) :
   let active : Array UInt64 := words.map fun w => Id.run do
     let h := heights w lines
     let mut s : UInt64 := 0
-    for a in [0:h.size] do
+    for a in List.range (h.size) do
       if 0 < h[a]! && h[a]! < 8 then s := s ||| ((1 : UInt64) <<< a.toUInt64)
     return s
   let mut all := all
-  for _ in [0:200] do
+  for _ in List.range (200) do
     let mut choices : Array (Array UInt64) := Array.replicate n #[]
     for H in all do
       choices := choices.modify H.i (·.push H.inward[0]!)
@@ -319,12 +317,12 @@ def weightTable (point : Bool) : HashMap Word (Array Int) × Bool := Id.run do
     for pi in perms narm do
       for flip in (if point then [0] else [0, 1]) do
         let mut g : Array Nat := Array.range 57
-        for i in [0:narm] do
-          for j in [0:7] do
+        for i in List.range (narm) do
+          for j in List.range (7) do
             let t := if flip == 1 then (if j < 4 then 3 - j else 10 - j) else j
             g := g.set! (off + 7*i + j) (off + 7*pi[i]! + t)
           if point then
-            for j in [0:4] do g := g.set! (37 + 4*i + j) (37 + 4*pi[i]! + j)
+            for j in List.range (4) do g := g.set! (37 + 4*i + j) (37 + 4*pi[i]! + j)
         let name : Word := (Array.range word.size).map fun j => word[g[j]!]!
         let old := (tab.get? name).getD (Array.replicate 57 (0 : Int))
         let new := (Array.range 57).map fun j =>
@@ -338,8 +336,8 @@ def patterns : HashMap (Nat × Nat × Nat) Int :=
 def cycles (point : Bool) : Array (Array Nat) := Id.run do
   let n := if point then 5 else 3
   let mut r : Array (Array Nat) := #[]
-  for i in [0:n] do
-    for j in [0:n] do
+  for i in List.range (n) do
+    for j in List.range (n) do
       if i != j then
         let a := 7*i
         let b := 7*j
@@ -379,7 +377,7 @@ def run (point : Bool) : Report := Id.run do
     let h := heights x tl
     let v := (tab.get? x).getD (Array.replicate 57 (0 : Int))
     let mut c : Int := if point && x[0]! == 0 then 120 * anchor else 0
-    for j in [0:57] do
+    for j in List.range (57) do
       if v[j]! != 0 then
         if !(j < h.size && 0 < h[j]! && h[j]! < 8) then valid := false
         c := c - v[j]!
@@ -390,13 +388,13 @@ def run (point : Bool) : Report := Id.run do
   for H in all do
     let ids := #[H.i, H.j, H.k]
     let mut score : Int := 0
-    for r in [0:3] do
+    for r in List.range (3) do
       let i := ids[r]!
       score := score + base[i]!
-      for a in [0:57] do
+      for a in List.range (57) do
         if (H.inward[r]! >>> a.toUInt64) &&& 1 == 1 then
           score := score + 5 * beta[i]![a]!
-    for t in [0:marked.size] do
+    for t in List.range (marked.size) do
       let key := sort3 row[H.i]![t]! row[H.j]![t]! row[H.k]![t]!
       match patterns.get? key with
       | some p => score := score + (if point then 600 else -1000) * p

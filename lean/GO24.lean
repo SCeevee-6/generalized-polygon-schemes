@@ -1,5 +1,6 @@
 import GO24.Construction
 import GO24.CheckSound
+import GO24.Apartment
 
 namespace GO24.Geometry
 variable {V : Type} (G : Geometry V)

@@ -91,7 +91,25 @@ the checker to `Geometry`:
 * `treeTest`: the four-vertex test in `possible` is exactly `Geometry.Tree`,
   so `Geometry.four` shows that a real configuration passes it.
 
-Both lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`.
+* `possibleH_complete`: if a map from diagram vertices to the geometry
+  realizes the diagram's distances, incidences and distinct lines, then the
+  true distances from any observer pass `possibleH` (descent, triangle and
+  four-vertex tests). `possible` is now written as `possibleH` over list
+  predicates. The rerun gives identical counts.
+* `heights_real`: the checker's `heights` computed from a real word are the
+  true distances to every diagram vertex, points by parity and lines by
+  `projection`.
+* `GO24/Apartment.lean`: ring vertices by position modulo 16 (`ringV`), all
+  ring distances cyclic (`ringCyc`), distance from a line equals one plus the
+  least distance from its points (`lineMin`), and every line through two
+  given points has a third (`thirdExists`).
+
+All checker loops now run over lists rather than `[a:b]` ranges, so the
+kernel can evaluate the diagram constructions; `(mkDiagram 16 (fan 2) 0).ok`
+reduces by `decide +kernel` in about 24 s. The full checker rerun after
+this change again gives every count in the table above.
+
+These lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`.
 Still open for `LocalCertificate`: (1) every observer configuration in a
 geometry produces an enumerated word that passes `possible`, using
 `third_eq`, `treeTest`, `Geometry.four` and the incoming-edge rule
