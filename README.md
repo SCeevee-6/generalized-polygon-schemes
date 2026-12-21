@@ -14,10 +14,19 @@ A second octagon would have at least **72,915,632** triples and at least
 **866** exceptional roots. A universal mean of at most **24,928** per line
 would suffice for uniqueness. This upper bound remains open.
 
+The [signed branch matrix](exterior/GO24-branch-matrix.md) gives an
+exact expression for the excess and an upper estimate using the four
+alternative midpoints of each of two opposite pairs. A second geometry
+would have mean signed trace $\operatorname{tr}(KT^2)>234$ and mean
+switched count $\overline n$ satisfying
+$\overline n+(181/16)\overline r>4.473$, where $r=(t-20)/2$.
+The known example gives zero trace and switched count four.
+
 ~~~sh
 python3 exterior/reversal.py --model
 python3 exterior/reversal_gap.py
 python3 exterior/reversal_energy.py --model
+python3 exterior/branch_matrix.py --model
 ~~~
 
 ## Alternating forms and line opposition
