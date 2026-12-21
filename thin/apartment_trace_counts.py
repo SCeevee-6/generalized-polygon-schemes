@@ -88,7 +88,7 @@ def apartment_profiles():
     return p[ok]
 
 
-def point_profiles():
+def point_profiles(*, uniform_parity=True):
     apt = apartment_profiles()
     rows, labels, reps = [], [], []
     for h, k in product(range(5), repeat=2):
@@ -100,9 +100,9 @@ def point_profiles():
                 continue
             if 0 < k < 4 and sum(a[-1] <= k for a in arms) != 1:
                 continue
-            if h == 4 and sum(a[0] == 4 for a in arms) % 2:
+            if uniform_parity and h == 4 and sum(a[0] == 4 for a in arms) % 2:
                 continue
-            if k == 4 and sum(a[-1] == 4 for a in arms) % 2:
+            if uniform_parity and k == 4 and sum(a[-1] == 4 for a in arms) % 2:
                 continue
             extended = []
             for triple in arms:

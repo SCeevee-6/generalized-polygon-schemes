@@ -1,0 +1,55 @@
+Universal checks
+Point diagram: 44205 profiles, 1022 surviving point orbits, 22822 line orbits, 13076 local equations.
+Line diagram: 753 profiles, 78 point orbits, 824 line orbits, 631 local equations.
+Pointed placements reproduce every compatibility coefficient on the point side.
+1424 joint line patterns. 15132 rows, 24853 columns.
+Right-hand side 50,000,000,000. Sum of positive coefficients 292,102. Upper bound 854,398,350.
+Contradiction. Some opposite-line pair has a seventh point.
+path contradiction classes 26 labelings 806
+seed contradiction classes 96 labelings 4698
+coincident partners classes 252 labelings 14179
+Ree-Tits controls
+Point diagram: 44205 profiles, 1022 surviving point orbits, 22822 line orbits, 13076 local equations.
+Line diagram: 753 profiles, 78 point orbits, 824 line orbits, 631 local equations.
+Pointed placements reproduce every compatibility coefficient on the point side.
+ATLAS root: {20: 10240}, 1280 active pairs
+Model control: all point-side rows and 20 direct counts of 2,925 lines agree.
+1424 joint line patterns. 15132 rows, 24853 columns.
+Right-hand side 50,000,000,000. Sum of positive coefficients 292,102. Upper bound 854,398,350.
+Contradiction. Some opposite-line pair has a seventh point.
+model line triples 526500 ordered pair patterns 39 shared geodesic point preserved
+line orbit 2925 opposite partners checked 2048
+three extensions and six centered transversals 2048
+verified thin copies through line 0 256 opposite partners per copy 8
+unordered opposite pairs 2995200 thin copies 24960
+Centered coefficients, 12 nonzero sign patterns, variance and triple constants verified.
+All parent vs. other-direction line fibers and 310 centered contrasts checked.
+All 2,925 lines give 24,576 triples each. Total 71,884,800.
+All signed cross products match, in all three orders.
+Frame moments, dimension bounds, transport and flag constants verified.
+All 10 direction pairs at zero give signed line eigenvectors of eigenvalue -16.
+80 parent planes, five orthogonal decompositions. Four seed entries, rank 3.
+Reversed apartment formula checked for all 10,240 entries ending at zero.
+The resulting skew map has rank 32 and all 640 middle-line values are nonzero.
+Canonical formula agrees at all five flags at zero, up to a common sign.
+Exchange verified on all 1,123,200 ordered pairs, using only the transported local map.
+Even sign matrices by class count: [(1, 32), (2, 288), (4, 192)]
+Exterior moment, Jacobi, Casimir and overlap constants verified
+B6 irreducibles through dimension 78: {(0, 0, 0, 0, 0, 0): 1, (0, 0, 0, 0, 0, 1): 64, (0, 1, 0, 0, 0, 0): 78, (1, 0, 0, 0, 0, 0): 13}
+C6 irreducibles through dimension 78: {(0, 0, 0, 0, 0, 0): 1, (0, 1, 0, 0, 0, 0): 65, (1, 0, 0, 0, 0, 0): 12, (2, 0, 0, 0, 0, 0): 78}
+E6 irreducibles through dimension 78: {(0, 0, 0, 0, 0, 0): 1, (0, 0, 0, 0, 0, 1): 78, (0, 0, 0, 0, 1, 0): 27, (1, 0, 0, 0, 0, 0): 27}
+E6 marking (0, 0, 0, 0, 1, 0) gives both opposite spectra
+E6 marking (1, 0, 0, 0, 0, 0) gives both opposite spectra
+Ree-Tits model: binary rank 26, T = 9 times the projector on its range, nullity 78
+All contraction, projection and subspace constants verified.
+Root trace-class multiplicities, omitting zero classes: {(32, 32): 80}
+16 planes of dimension 2. Rank of the skew constraints on them: 15.
+Root contraction value counts: {-576: 1280, -288: 61440, -144: 655360, 0: 1643865, 144: 655360, 288: 61440, 576: 1280}
+Triangle distances and absolute contraction values: (3, 3, 3) Counter({0: 84480, 144: 40960, 576: 2560})
+Triangle distances and absolute contraction values: (3, 3, 4) Counter({0: 133120, 144: 122880})
+Triangle distances and absolute contraction values: (3, 4, 4) Counter({144: 204800, 0: 143360, 288: 20480})
+Triangle distances and absolute contraction values: (4, 4, 4) Counter({144: 286720, 0: 274432, 288: 61440})
+Distance-three exchange holds on all 1,123,200 ordered pairs.
+Nonzero vector in the third neighborhood space on all 640 root paths.
+Generator signs: (1, 1)
+All 2925 line sums vanish. Alternation holds on a basis. Contraction rank 78.

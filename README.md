@@ -1,8 +1,40 @@
 # GO(2,4) uniqueness
 
-This branch collects the repository's work toward deciding whether the
-generalized octagon of order $(2,4)$ is unique. The general uniqueness
-problem remains open.
+**Computer-assisted proof for independent review.** The [marked apartment
+argument](thin/apartment_compatibility.md) proves that every generalized
+octagon of order $(2,4)$ is isomorphic to Ree–Tits.
+
+1. Mark a 16-cycle and record the three distance vectors of the points of
+   an additional line. Completing the cycle from opposite points and from
+   opposite lines gives the same distribution. Under the hypothesis that
+   no opposite-line pair admits a seventh point, an
+   [integer certificate](thin/apartment_compatibility.json) forces a sum
+   equal to 50,000,000,000 to be at most 854,398,350.
+2. A seventh point forces a [nine-tip grid](thin/opposite_seed.md). The
+   [short-path check](thin/grid_path_closure.md) rules out all 19,683
+   assignments without a centered transversal. The centers give a full
+   suboctagon of order $(2,1)$.
+3. [De Bruyn's Main Theorem](https://doi.org/10.1016/j.disc.2015.04.022)
+   identifies the ambient octagon.
+
+### Reproduce both finite checks
+
+Run from the repository root with Python 3.10 or later, NumPy, SciPy and
+assertions enabled. Neither check requires a solver or the Ree–Tits data.
+
+~~~sh
+python3 thin/apartment_compatibility.py --audit
+python3 thin/grid_path_closure.py
+~~~
+
+[Certificate checker](thin/apartment_compatibility.py) ·
+[Grid checker](thin/grid_path_closure.py) ·
+[Replay log with separate model controls](thin/apartment_compatibility.log)
+
+The sections below record other approaches. Earlier notes describe the
+status at the time they were written. The proof above is independent of
+the reversal estimates, the alternating-form criterion and the binary
+opposition rank calculations.
 
 ## The line triple count
 
@@ -12,7 +44,8 @@ Ree–Tits has 71,884,800 in total. The [first gap](exterior/GO24-reversal-gap.m
 is strengthened by [the reversal energy and midpoint argument](exterior/GO24-reversal-energy.md).
 A second octagon would have at least **72,915,632** triples and at least
 **866** exceptional roots. A universal mean of at most **24,928** per line
-would suffice for uniqueness. This upper bound remains open.
+would suffice for uniqueness. Recognition now gives **24,576 on every line**
+by the separate enumeration in the known example.
 
 The [signed branch matrix](exterior/GO24-branch-matrix.md) gives an
 exact expression for the excess and an upper estimate using the four
@@ -37,13 +70,12 @@ of a nonzero solution of the distance-three exchange equations (11).
 [Local transport and signed line opposition](exterior/GO24-transport.md)
 give two ways to attack existence. One tests at most four scalar unknowns
 per root independently. The other asks for equality in a signed count on
-opposite lines. Both tests pass in Ree–Tits. Neither has been proved for
-all octagons of order $(2,4)$.
+opposite lines. Both tests pass in Ree–Tits and transfer by isomorphism.
 
 [An explicit candidate](exterior/GO24-flags.md) constructs the maps of
 (11) directly from incident lines, signed line opposition and residual
-projections. The three contributions on any line sum to zero. Agreement
-at each point and exchange are verified only in the known geometry.
+projections. The three contributions on any line sum to zero. The direct checks of
+agreement and exchange use the known geometry.
 
 Run the three checks with assertions enabled, NumPy and SciPy.
 
@@ -55,7 +87,7 @@ python3 exterior/transport.py --model
 
 ## Binary opposition rank and marked lines
 
-The [rank-28 argument](bridge/GO24-marked-lines.md) gives a necessary condition of **at least 256 marked lines**. A line is marked if, at one of its points, a distance-two parent reached through that line has at most four trace words among its 64 opposite descendants. The [rank-28 proof for review](rank28/README.md) uses this bound to exclude rank 28. At rank 30, [at most three rank-eleven lines](rank28/GO24-rank30.md) pass through each point. Rank 30 and higher even ranks remain open.
+The [rank-28 argument](bridge/GO24-marked-lines.md) gives a necessary condition of **at least 256 marked lines**. A line is marked if, at one of its points, a distance-two parent reached through that line has at most four trace words among its 64 opposite descendants. The [rank-28 proof for review](rank28/README.md) uses this bound to exclude rank 28. At rank 30, [at most three rank-eleven lines](rank28/GO24-rank30.md) pass through each point. The apartment proof bypasses the higher ranks.
 
 The [fourth-degree identity](fourth/GO24-fourth-moment.md) applies at every rank. A [conditional argument](fourth/GO24-single.md) treats single activity at every distance-three pair. Run `python3 fourth/check_fourth.py` for the arithmetic checks.
 
@@ -69,21 +101,9 @@ The [fourth-degree identity](fourth/GO24-fourth-moment.md) applies at every rank
 
 Run `sh bridge/replay.sh` from the repository root. The [verification guide](bridge/README.md) and [recorded output](bridge/replay.log) cover the finite checks and model tests. The notes give the geometric proofs.
 
-## Status
+## Additional proof files
 
-A conditional theorem is proved by computer-assisted finite case analysis.
-Every nine-tip grid in a generalized octagon of order $(2,4)$ has a centered
-transversal. That configuration gives a full thin suboctagon of order
-$(2,1)$, and De Bruyn's theorem identifies the ambient octagon as Ree–Tits.
-
-The remaining step on this route is to force a grid in an arbitrary
-generalized octagon. The repository also studies opposite components,
-automorphism groups, triples, and incidence constraints that bear on the
-same uniqueness problem. None closes the unrestricted question.
-
-## Main proof files
-
-- [Uniform trace parity](thin/uniform_trace_parity.md) proves that every point sees exactly sixteen trace words. The [apartment upper-bound criterion](thin/trace_upper_bound.md) reduces uniqueness to excluding counts of 22 and 24. It proves that a bound of 20 everywhere forces equality, transport of the five matchings by projections, and a grid. The [trace gap](thin/trace_gap.md) forces any second octagon to exceed 20 at a minimum of 26 roots, in at least 12,480 entries. The upper bound remains open.
+- [Uniform trace parity](thin/uniform_trace_parity.md) proves that every point sees exactly sixteen trace words. The [apartment upper-bound criterion](thin/trace_upper_bound.md) reduces uniqueness to excluding counts of 22 and 24. It proves that a bound of 20 everywhere forces equality, transport of the five matchings by projections, and a grid. The [trace gap](thin/trace_gap.md) forces any second octagon to exceed 20 at a minimum of 26 roots, in at least 12,480 entries.
 
 - The [midpoint test](thin/midpoint_traces.md) gives a criterion involving only first steps on geodesics. At any root with a count above 20, every pair of directions gives at least 64 split midpoint sets among 256 choices.
 
@@ -174,18 +194,6 @@ are documented in the remaining files under `thin/`.
 - `triple/` studies triple intersection data and non-opposite sets.
 - `tits1755/` and `data/` contain the Ree–Tits model, generators, and
   related association-scheme computations.
-
-## Reproducing the central check
-
-From the repository root, run
-
-```sh
-python thin/grid_path_closure.py
-```
-
-This enumerates the direction classes and replays their certificates.
-The scripts and notes describe any additional dependencies and model data
-required for their checks.
 
 ## Branch contents
 
