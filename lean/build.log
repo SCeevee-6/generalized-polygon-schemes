@@ -1,0 +1,39 @@
+✔ [2/13] Built GO24.Geometry
+ℹ [3/13] Built GO24.Layers
+info: ././././GO24/Layers.lean:278:0: 'GO24.Geometry.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Layers.lean:279:0: 'GO24.Geometry.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Layers.lean:280:0: 'GO24.Geometry.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Layers.lean:281:0: 'GO24.Geometry.markedTotals' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/13] Built GO24.Marking
+info: ././././GO24/Marking.lean:356:0: 'GO24.Geometry.pointRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Marking.lean:357:0: 'GO24.Geometry.lineRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Marking.lean:358:0: 'GO24.Geometry.sameWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5/13] Built GO24.Base
+info: ././././GO24/Base.lean:91:0: 'GO24.incompatible' depends on axioms: [propext, Quot.sound]
+info: ././././GO24/Base.lean:129:0: 'GO24.seventhDistances' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Base.lean:130:0: 'GO24.balanced' depends on axioms: [propext, Quot.sound]
+info: ././././GO24/Base.lean:131:0: 'GO24.twoLines' depends on axioms: [propext, Quot.sound]
+info: ././././GO24/Base.lean:155:0: 'GO24.Geometry.lineRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Base.lean:156:0: 'GO24.Geometry.routeUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Base.lean:157:0: 'GO24.Geometry.oppositeStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Base.lean:158:0: 'GO24.incidentZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Base.lean:160:0: 'GO24.Geometry.apartment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6/13] Built GO24.Counting
+info: ././././GO24/Counting.lean:272:0: 'GO24.Geometry.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7/13] Built GO24.Metric
+info: ././././GO24/Metric.lean:160:0: 'GO24.Geometry.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Metric.lean:161:0: 'GO24.Geometry.completeProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8/13] Built GO24.Squares
+info: ././././GO24/Squares.lean:162:0: 'GO24.Geometry.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9/13] Built GO24.Grid
+info: ././././GO24/Grid.lean:157:0: 'GO24.Geometry.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/13] Built GO24.Seed
+info: ././././GO24/Seed.lean:184:0: 'GO24.Geometry.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Seed.lean:264:0: 'GO24.Geometry.noThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Seed.lean:265:0: 'GO24.Geometry.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GO24/Seed.lean:266:0: 'GO24.Geometry.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11/13] Built GO24.Construction
+info: ././././GO24/Construction.lean:169:0: 'GO24.Geometry.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12/13] Built GO24
+info: ././././GO24.lean:57:0: 'GO24.Geometry.centerOfCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
