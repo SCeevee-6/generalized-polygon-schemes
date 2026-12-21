@@ -244,7 +244,8 @@ This status replaces the rows for `LocalCertificate`, `force`,
   with a centred transversal. Axioms: the standard three and
   `Lean.ofReduceBool`.
 
-Control: hinted words tested without their hints are not excluded.
+Control (`lake exe nettime`): the first 40 of the 806 hinted words, run
+without their hints, all survive, so the search does not reject everything.
 
 The compiled evaluations live in the library `Final`, which is not
 precompiled. In a precompiled module each closed evaluation ran again every
