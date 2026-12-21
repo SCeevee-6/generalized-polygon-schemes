@@ -19,7 +19,8 @@ def pairsOf : List String → Array (Nat × Int)
   | a :: b :: r => #[(a.toNat!, parseInt b)] ++ pairsOf r
   | _ => #[]
 
-def anchor : Int := parseInt ((weightsText.splitOn "\n").headD "").trim
+set_option compiler.extract_closed false in
+def anchor : Int := parseInt ((weightsText.splitOn "\n").headD "0").trim
 
 def rowsOf (tag : String) : Array (String × Array (Nat × Int)) :=
   ((weightsText.splitOn "\n").filterMap fun l => match fields l with

@@ -30,14 +30,16 @@ def anc (A : Int) (w : Word) : Int := if w[0]! = 0 then A else 0
 def rowOf (cyc : List (List Nat)) (w : Word) : Array Nat :=
   (cyc.map fun c => enc (c.map fun i => w[i]!)).toArray
 
-def scoreO (A K : Int) (N C : Nat) (pats : Std.HashMap (Nat × Nat × Nat) Int)
+def scoreO (K : Int) (N C : Nat) (pats : Std.HashMap (Nat × Nat × Nat) Int)
     (an : Array Int) (hs : Array (Array Nat)) (vs : Array (Array Int)) (rows : Array (Array Nat))
     (O : Observer) : Int :=
   (an[O.i]! + loc N hs[O.i]! vs[O.i]! O.inward[0]!) + (an[O.j]! + loc N hs[O.j]! vs[O.j]! O.inward[1]!) +
     (an[O.k]! + loc N hs[O.k]! vs[O.k]! O.inward[2]!) +
     K * total (fun c => patOf pats (srt rows[O.i]![c]! rows[O.j]![c]! rows[O.k]![c]!)) (List.range C)
 
-def look (tab : Std.HashMap Word (Array Int)) (w : Word) : Array Int := (tab.get? w).getD #[]
+/-- Weights of a word; a word without an entry has weight zero everywhere. -/
+def look (tab : Std.HashMap Word (Array Int)) (w : Word) : Array Int :=
+  (tab.get? w).getD (Array.replicate 57 0)
 
 /-- Every surviving triple scores at most `B`. -/
 def certOK (W : Array Word) (lines : Array Tri) (N : Nat) (A K B : Int)
@@ -48,7 +50,7 @@ def certOK (W : Array Word) (lines : Array Tri) (N : Nat) (A K B : Int)
   let vs := W.map (look tab)
   let rows := W.map (rowOf cyc)
   (prune W lines (triples W lines).1).1.toList.all fun O =>
-    decide (scoreO A K N cyc.length pats an hs vs rows O ≤ B)
+    decide (scoreO K N cyc.length pats an hs vs rows O ≤ B)
 
 /-- Ordered pairs of distinct arms. -/
 def armPairs (n : Nat) : List (Nat × Nat) :=
@@ -61,9 +63,13 @@ def lineCyc : List (List Nat) :=
   ((armPairs 3).map fun (r, s) => [7*r, 7*r+1, 7*r+2, 7*r+3, 7*s+3, 7*s+2, 7*s+1, 7*s]) ++
   ((armPairs 3).map fun (r, s) => [7*r+3, 7*r+2, 7*r+1, 7*r, 7*s, 7*s+1, 7*s+2, 7*s+3])
 
-def pointOK : Bool :=
+set_option compiler.extract_closed false in
+/-- A function of `Unit`, so that loading this module does not run it. -/
+def pointOK (_ : Unit) : Bool :=
   certOK pointWords (fan 5) 57 600000000 600 3288 (weightTable true).1 patterns pointCyc
-def lineOK : Bool :=
+
+set_option compiler.extract_closed false in
+def lineOK (_ : Unit) : Bool :=
   certOK lineWords #[] 21 0 (-1000) 3720 (weightTable false).1 patterns lineCyc
 
 /-! ### The weight does not depend on the order of the three words -/

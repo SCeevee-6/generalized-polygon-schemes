@@ -3,6 +3,7 @@ defaultTargets = ["GO24"]
 [[lean_lib]]
 name = "GO24"
 moreLeanArgs = ["--tstack=4000000"]
+precompileModules = true
 [[lean_exe]]
 name = "check"
 root = "CheckMain"

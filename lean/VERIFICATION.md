@@ -184,8 +184,33 @@ this change again gives every count in the table above.
     G.LocalCertificate`, for every geometry `G`.
 
 These lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`.
-Still open for `LocalCertificate`: only the two closed evaluations
-`pointOK = true` and `lineOK = true`. Kernel reduction of about 10⁹ steps is
-not practical, so they are to be discharged by `native_decide` in a separate
-module. That adds the Lean compiler to the trusted base (`Lean.ofReduceBool`
-in `#print axioms`), and every result that uses them must say so.
+## `LocalCertificate` is proved, with compiler trust
+
+`GO24/Eval.lean` proves `lineOK () = true` and `pointOK () = true` by
+`native_decide`. It is the only file that uses it. `GO24/Local.lean` then
+gives, for every `Geometry`:
+
+* `localCertificate_true : G.LocalCertificate`
+* `seventhPoint`: there is a based seed with a seventh point and a line at
+  distance 3 from the three middle tips.
+
+| Result | Axioms | Trust |
+| --- | --- | --- |
+| `localCertificate` (from the two evaluations) and everything it uses | `propext`, `Classical.choice`, `Quot.sound` | kernel only |
+| `lineOK_true`, `pointOK_true` | also `Lean.ofReduceBool` | kernel, plus the Lean compiler and runtime |
+| `localCertificate_true`, `seventhPoint` | also `Lean.ofReduceBool` | the same |
+
+Controls: the evaluation with either bound lowered by one (3719, 3287)
+returns `false`, so the check is not vacuous and the weights are loaded.
+The point evaluation takes about seven minutes.
+
+`GO24` is built with `precompileModules`, so the evaluation runs as native
+code. `pointOK` and `lineOK` take a `Unit` argument so that importing them
+does not run them.
+
+This status replaces the rows for `LocalCertificate`, `force`,
+`seventhOfCertificate` and `centerOfCertificate` in the table near the top.
+
+Still missing: the nine-tip grid and the exclusion of the 19,683 direction
+words, the thin suboctagon, and De Bruyn's theorem. Unrestricted uniqueness
+is **not** established.

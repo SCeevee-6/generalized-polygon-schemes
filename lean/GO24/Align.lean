@@ -282,7 +282,7 @@ attribute [local irreducible] Check.pointWords Check.lineWords Check.patterns Ch
 
 open Classical in
 /-- Item 3, point side. -/
-theorem pointBound (ok : pointOK = true) (M : List (G.Mark true)) (nM : M.Nodup) (aM : ∀ m, m ∈ M)
+theorem pointBound (ok : pointOK () = true) (M : List (G.Mark true)) (nM : M.Nodup) (aM : ∀ m, m ∈ M)
     (d : V × V) (px : G.point d.1 = true) (opp : G.d d.1 d.2 = 8) :
     ∃ ts : List (Term G), ∀ H, G.point H = false →
       ps M (weightOf patterns) (fun _ => ts) d H ≤ 3288 := by
@@ -385,7 +385,7 @@ theorem thIndex : ∀ r, r < 3 → ∀ k, k < 4 →
 set_option maxHeartbeats 2000000 in
 open Classical in
 /-- Item 3, line side, for three fixed routes with no seventh point. -/
-theorem lineBound (ok : lineOK = true) (M : List (G.Mark true)) (nM : M.Nodup) (aM : ∀ m, m ∈ M)
+theorem lineBound (ok : lineOK () = true) (M : List (G.Mark true)) (nM : M.Nodup) (aM : ∀ m, m ∈ M)
     {X Y : V} (lx : G.point X = false) (opp : G.d X Y = 8) (P : Nat → Nat → V)
     (rt : ∀ r, r < 3 → G.Route X Y (P r)) (diff : ∀ r s, r < 3 → s < 3 → r ≠ s → P r 1 ≠ P s 1)
     (cover : ∀ u ∈ G.near X, ∃ r, r < 3 ∧ P r 1 = u)
@@ -539,7 +539,7 @@ theorem seedOf {X Y : V} (lx : G.point X = false) (opp : G.d X Y = 8) (P : Nat �
     pz, fun i => sev _ i.isLt⟩
 
 /-- `LocalCertificate` follows from the two finite evaluations. -/
-theorem localCertificate (hp : pointOK = true) (hl : lineOK = true) : G.LocalCertificate := by
+theorem localCertificate (hp : pointOK () = true) (hl : lineOK () = true) : G.LocalCertificate := by
   refine ⟨weightOf patterns, fun M nM aM => ⟨fun d px opp => pointBound hp M nM aM d px opp, ?_⟩⟩
   intro ⟨X, Y⟩ lx opp no
   simp only at lx opp no
