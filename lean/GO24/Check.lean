@@ -186,25 +186,22 @@ def pointWords : Array Word :=
   let cyc := mkDiagram 16 (fan 2) 0
   ((List.range 5).flatMap fun a => (List.range 5).flatMap fun b => pointWordsAt cyc a b).toArray
 
-def lineWords : Array Word := Id.run do
+/-- Distances to the three points of a line: one value `a`, two `a+1`. -/
+def lineEnds : List (Array Nat) :=
+  (List.range 4).flatMap fun a => (List.range 3).map fun i => (#[a+1, a+1, a+1] : Array Nat).set! i a
+
+/-- The six spare distances that would mark a seventh point. -/
+def seventh (x : Word) : Bool := [4, 6, 11, 13, 18, 20].all fun t => x[t]! == 3
+
+def lineWordsAt (D : Diagram) (A B : Array Nat) : List Word :=
+  (armsL A[0]! B[0]! false).flatMap fun u => (armsL A[1]! B[1]! false).flatMap fun v =>
+    (armsL A[2]! B[2]! false).filterMap fun w =>
+      let x := u ++ v ++ w
+      if !seventh x && possible D x then some x else none
+
+def lineWords : Array Word :=
   let D := mkDiagram 21 theta 2
-  let mut ends : Array (Array Nat) := #[]
-  for a in List.range (4) do
-    for i in List.range (3) do
-      ends := ends.push ((#[a+1, a+1, a+1] : Array Nat).set! i a)
-  let mut ans : Array Word := #[]
-  for A in ends do
-    for B in ends do
-      let u := arms A[0]! B[0]! false
-      let v := arms A[1]! B[1]! false
-      let w := arms A[2]! B[2]! false
-      for i in u do
-        for j in v do
-          for k in w do
-            let x := i ++ j ++ k
-            let seventh := [4, 6, 11, 13, 18, 20].all fun t => x[t]! == 3
-            if !seventh && possible D x then ans := ans.push x
-  return ans
+  (lineEnds.flatMap fun A => lineEnds.flatMap fun B => lineWordsAt D A B).toArray
 
 structure Observer where
   i : Nat

@@ -203,10 +203,10 @@ theorem pairNb (k : Nat) (hk : k < 16) : pairV p q k ≠ pairV p q (k+2) := by
 
 include diff in
 /-- The ring formed by two routes from `x` to `t` with different first lines. -/
-noncomputable def mkRing (px : G.point x = true) : G.Ring true where
+noncomputable def mkRing {b : Bool} (px : G.point x = b) : G.Ring b where
   atV i := pairV p q i.val
   color := by
-    show G.point (pairV p q 0) = true
+    show G.point (pairV p q 0) = b
     rw [pairLo p q 0 (by omega), rp.start]; exact px
   edge i := by
     have h := finVal i 1
@@ -217,7 +217,7 @@ noncomputable def mkRing (px : G.point x = true) : G.Ring true where
     rw [show (2 : Fin 16) = ⟨2 % 16, by decide⟩ from rfl, h, pairMod]
     exact pairNb rp rq opp diff i.val i.isLt
 
-theorem mkRingV (px : G.point x = true) (n : Nat) :
+theorem mkRingV {b : Bool} (px : G.point x = b) (n : Nat) :
     ringV (mkRing rp rq opp diff px) n = pairV p q n := by
   show pairV p q (n % 16) = pairV p q n
   exact pairMod p q n

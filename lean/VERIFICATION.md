@@ -139,9 +139,22 @@ this change again gives every count in the table above.
   `arms`, `visit` and `pointWords` are now list functions. The checker
   rerun after this change again gives every count in the table above.
 
+* `GO24/Realize.lean`: one realization theorem for any checker diagram.
+  `realizeAll` derives every distance from the core distances, the
+  incidences of the spare points and finite table facts (`Tables`). Then
+  `realPossible` shows that `possible` accepts every real word.
+* `GO24/Theta.lean`, completeness of the line-word enumeration:
+  `lineWordComplete` shows that for opposite lines `X`, `Y`, three routes
+  from `X` to `Y` through the three points of `X`, and any observer point
+  `z` whose six spare distances do not all equal 6, the 21-letter word `z`
+  reads lies in `Check.lineWords`. The checker's three-arm diagram equals
+  an explicit literal by `decide +kernel` (`Th.thetaEq`, about 80 s); this
+  needs `--tstack=4000000`, now set in `lakefile.toml`. `lineWords` is now
+  a list function, and the checker rerun again gives every count above.
+
 These lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`.
-Still open for `LocalCertificate`: (1) done on the point side
-(`wordComplete`); the line side (`lineWords`) is analogous and still open; (2) a real observer triple survives `prune`, because the five
+Still open for `LocalCertificate`: (1) done (`wordComplete`,
+`lineWordComplete`); (2) a real observer triple survives `prune`, because the five
 lines at each point realize an exact cover; (3) the checker's score of a
 surviving triple equals `ps`/`ls` in `Counting.lean` for the weight that the
 table defines; (4) evaluating `run` inside Lean. Kernel reduction of about
