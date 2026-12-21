@@ -6,3 +6,6 @@ moreLeanArgs = ["--tstack=4000000"]
 [[lean_exe]]
 name = "check"
 root = "CheckMain"
+[[lean_exe]]
+name = "evaltime"
+root = "EvalMain"

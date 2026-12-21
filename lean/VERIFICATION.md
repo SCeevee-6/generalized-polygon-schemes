@@ -154,11 +154,8 @@ this change again gives every count in the table above.
 
 * Item 2, triples and pruning. `triples` and `prune` are now list
   functions with `Nat` bitmasks (`GO24/Check.lean`). The exact-cover search
-  pivots on the highest remaining bit and tests `0 ∈ sets` directly. **This
-  version has not yet been run to completion**, so the counts above come
-  from the earlier version of `triples` and `prune`. It is also much slower:
-  `pruneStep` repeats the exact-cover search for every observer instead of
-  once per word. The proofs below do not depend on a run.
+  pivots on the highest remaining bit and tests `0 ∈ sets` directly. The
+  rerun of this version gives every count in the table above.
   - `GO24/Bits.lean`: mask bits (`foldMask`, `maskOf_bit`, `activeOf_bit`),
     completeness of the exact-cover search (`cover_complete`), membership
     under `dedup`, and every observer's masks reaching `choicesOf`.
@@ -174,11 +171,21 @@ this change again gives every count in the table above.
     for the three-arm line diagram. The line side assumes that no point
     marks a seventh point.
 
+* Item 3, score alignment.
+  - `GO24/Score.lean` states the score as a pure function. `pointOK` and
+    `lineOK` say that every surviving triple scores at most 3288 and 3720.
+    The weight file is only a choice of numbers: the proof holds for any
+    table, so its expansion over arm permutations needs no proof.
+  - `GO24/Align.lean`: `pointBound` and `lineBound` show that the score of a
+    line's real triple equals `ps` and `ls` from `Counting.lean`, with
+    explicit correction terms (`termsExist`) and with marked apartments
+    matched to ordered pairs of arms (`blockArms`).
+  - `localCertificate`: `pointOK = true → lineOK = true →
+    G.LocalCertificate`, for every geometry `G`.
+
 These lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`.
-Still open for `LocalCertificate`: (1) done (`wordComplete`,
-`lineWordComplete`); (2) done (`pointSurvives`, `lineSurvives`); (3) the checker's score of a
-surviving triple equals `ps`/`ls` in `Counting.lean` for the weight that the
-table defines; (4) evaluating `run` inside Lean. Kernel reduction of about
-10⁹ steps is not practical, so (4) needs either a much smaller certificate or
-`native_decide`. The latter adds the compiler to the trusted base, and that
-must be stated alongside any result that uses it.
+Still open for `LocalCertificate`: only the two closed evaluations
+`pointOK = true` and `lineOK = true`. Kernel reduction of about 10⁹ steps is
+not practical, so they are to be discharged by `native_decide` in a separate
+module. That adds the Lean compiler to the trusted base (`Lean.ofReduceBool`
+in `#print axioms`), and every result that uses them must say so.

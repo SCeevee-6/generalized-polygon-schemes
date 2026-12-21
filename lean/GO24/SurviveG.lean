@@ -419,6 +419,10 @@ theorem pruneStep_keepW (all : List Observer) (hall : ∀ O, RealSetW W lines wd
   unfold pruneStep
   rw [List.mem_filter]
   refine ⟨hall O hO, ?_⟩
+  obtain ⟨li, lj, lk⟩ := realObsW_lt S hO
+  have get (g : Nat → Bool) (i : Nat) (hi : i < W.size) : ((Array.range W.size).map g)[i]! = g i := by
+    rw [getElem!_pos _ i (by simpa using hi)]; simp
+  simp only [get _ _ li, get _ _ lj, get _ _ lk]
   obtain ⟨H, a, b, c, line, ord, _, _, rfl⟩ := hO
   have pa := pointsOf line (ord.mem_iff.mpr (show a ∈ [a, b, c] by simp))
   have pb := pointsOf line (ord.mem_iff.mpr (show b ∈ [a, b, c] by simp))

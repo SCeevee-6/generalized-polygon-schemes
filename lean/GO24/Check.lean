@@ -291,7 +291,8 @@ def badOf (active : Array Nat) (ch : Array (List Nat)) (i : Nat) : Bool :=
 
 def pruneStep (active : Array Nat) (n : Nat) (all : List Observer) : List Observer :=
   let ch := choicesOf n all
-  all.filter fun H => !(badOf active ch H.i || badOf active ch H.j || badOf active ch H.k)
+  let bad := (Array.range n).map (badOf active ch)
+  all.filter fun H => !(bad[H.i]! || bad[H.j]! || bad[H.k]!)
 
 def pruneL (active : Array Nat) (n : Nat) : Nat → List Observer → List Observer
   | 0, all => all
