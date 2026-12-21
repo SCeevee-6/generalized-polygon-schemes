@@ -211,6 +211,20 @@ does not run them.
 This status replaces the rows for `LocalCertificate`, `force`,
 `seventhOfCertificate` and `centerOfCertificate` in the table near the top.
 
-Still missing: the nine-tip grid and the exclusion of the 19,683 direction
-words, the thin suboctagon, and De Bruyn's theorem. Unrestricted uniqueness
-is **not** established.
+## Item 5, grid step: the configuration
+
+* `GO24/Nine.lean`: `gridExists` builds the nine-tip grid (3 rows, 3
+  columns, 9 joining lines, 27 points) from a based seed and its centre line.
+  `Nine.dist` shows that all distances among its 42 vertices are forced.
+* `GO24/Directions.lean`: if no transversal is centred (`Centred`), each of
+  the four tips `b` outside the row and column of a tip `a` has a unique mate
+  leaving `a` along the same line (`mate`). `dirsExist` assembles the 81
+  points (`Dirs`): first points, their distances to all nine tips, the mate
+  involution and the third points of the middle lines.
+* `gridOfCertificate` states this from `LocalCertificate`; kernel only.
+  `gridExists_true` in `GO24/Local.lean` is the unconditional form, with the
+  compiler trust of `GO24/Eval.lean`.
+
+Still missing: the exclusion of the 19,683 direction words (so far only
+`Grid.lean`, soundness of the three-line test), the thin suboctagon, and De
+Bruyn's theorem. Unrestricted uniqueness is **not** established.

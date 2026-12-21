@@ -11,5 +11,7 @@ import GO24.LineSys
 import GO24.Score
 import GO24.Certificate
 import GO24.Align
+import GO24.Nine
+import GO24.Directions
 import GO24.Eval
 import GO24.Local
