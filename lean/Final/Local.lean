@@ -1,6 +1,8 @@
 import GO24.Align
 import GO24.Directions
-import GO24.Eval
+import GO24.SeedSound
+import Final.Eval
+import Final.GridEval
 
 /-! Unconditional consequences of the local certificate. The statements here
 inherit the compiler trust of `GO24.Eval`. -/
@@ -20,7 +22,12 @@ theorem seventhPoint : ∃ (s : G.Seed) (A B w M : V), Based s A B ∧ Seventh s
 theorem gridExists_true : ∃ g, Nine G g ∧ (Centred G g ∨ ∃ F H T, Dirs G g F H T) :=
   gridOfCertificate G G.localCertificate_true
 
+/-- Every GO(2,4) has a nine-tip grid with a centred transversal. -/
+theorem centredGrid_true : ∃ g, Nine G g ∧ Centred G g :=
+  Net.centredGrid G G.localCertificate_true Net.allExcluded_true
+
 end GO24.Geometry
 #print axioms GO24.Geometry.localCertificate
 #print axioms GO24.Geometry.seventhPoint
 #print axioms GO24.Geometry.gridExists_true
+#print axioms GO24.Geometry.centredGrid_true

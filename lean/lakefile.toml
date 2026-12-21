@@ -1,12 +1,22 @@
 name = "go24"
-defaultTargets = ["GO24"]
+defaultTargets = ["GO24", "Final"]
 [[lean_lib]]
 name = "GO24"
 moreLeanArgs = ["--tstack=4000000"]
 precompileModules = true
+
+# Compiled evaluations (`native_decide`). Not precompiled: loading a
+# precompiled module would run its closed Booleans again.
+[[lean_lib]]
+name = "Final"
+moreLeanArgs = ["--tstack=4000000"]
+
 [[lean_exe]]
 name = "check"
 root = "CheckMain"
 [[lean_exe]]
 name = "evaltime"
 root = "EvalMain"
+[[lean_exe]]
+name = "nettime"
+root = "NetMain"

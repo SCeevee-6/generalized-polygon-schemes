@@ -5,7 +5,7 @@ import GO24.Score
 `native_decide` compiles the closed Boolean, runs it, and accepts the answer
 through the axiom `Lean.ofReduceBool`. These lemmas therefore trust the Lean
 compiler and runtime, not only the kernel. Every use of `native_decide` in
-this project must stay in this file. -/
+this project must stay in `Final/Eval.lean` and `Final/GridEval.lean`. -/
 namespace GO24.Check
 
 /-- Every surviving line-side triple scores at most 3720. -/

@@ -13,5 +13,6 @@ import GO24.Certificate
 import GO24.Align
 import GO24.Nine
 import GO24.Directions
-import GO24.Eval
-import GO24.Local
+import GO24.Net
+import GO24.NetSound
+import GO24.SeedSound

@@ -186,8 +186,9 @@ this change again gives every count in the table above.
 These lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`.
 ## `LocalCertificate` is proved, with compiler trust
 
-`GO24/Eval.lean` proves `lineOK () = true` and `pointOK () = true` by
-`native_decide`. It is the only file that uses it. `GO24/Local.lean` then
+`Final/Eval.lean` proves `lineOK () = true` and `pointOK () = true` by
+`native_decide`. The only other file that uses it is
+`Final/GridEval.lean` (item 5). `Final/Local.lean` then
 gives, for every `Geometry`:
 
 * `localCertificate_true : G.LocalCertificate`
@@ -222,9 +223,32 @@ This status replaces the rows for `LocalCertificate`, `force`,
   points (`Dirs`): first points, their distances to all nine tips, the mate
   involution and the third points of the middle lines.
 * `gridOfCertificate` states this from `LocalCertificate`; kernel only.
-  `gridExists_true` in `GO24/Local.lean` is the unconditional form, with the
-  compiler trust of `GO24/Eval.lean`.
+  `gridExists_true` in `Final/Local.lean` is the unconditional form, with the
+  compiler trust of `Final/Eval.lean`.
 
-Still missing: the exclusion of the 19,683 direction words (so far only
-`Grid.lean`, soundness of the three-line test), the thin suboctagon, and De
+## Item 5, grid step: every grid has a centred transversal
+
+* `GO24/Net.lean`: a computable search on partial distance networks. Hints
+  (`GO24/NetData.lean`, 806 words, produced from `thin/grid_direct.cpp`) are
+  untrusted: a path is inserted only when its length is already forced.
+* `GO24/NetSound.lean`: `refute_sound`, a network realized in a geometry is
+  never refuted. It covers the 39 line-pair patterns (`fullSquare`), the
+  three-line test (`compatFast_sound`), propagation (`close_sound`) and the
+  forced points and lines (`mid_sound`, `edge_sound`).
+* `GO24/SeedSound.lean`: `wordExists` gives every `Dirs` configuration one of
+  the 19,683 words, `excluded_sound` shows that word is never excluded, and
+  `centredGrid` concludes from `LocalCertificate` and
+  `allExcluded () = true`. No symmetry reduction is used. Kernel only.
+* `Final/GridEval.lean`: `allExcluded_true` by `native_decide`.
+* `Final/Local.lean`: `centredGrid_true`, every GO(2,4) has a nine-tip grid
+  with a centred transversal. Axioms: the standard three and
+  `Lean.ofReduceBool`.
+
+Control: hinted words tested without their hints are not excluded.
+
+The compiled evaluations live in the library `Final`, which is not
+precompiled. In a precompiled module each closed evaluation ran again every
+time the module was loaded.
+
+Still missing: the thin suboctagon built from a centred transversal, and De
 Bruyn's theorem. Unrestricted uniqueness is **not** established.
