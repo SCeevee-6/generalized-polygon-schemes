@@ -109,11 +109,24 @@ kernel can evaluate the diagram constructions; `(mkDiagram 16 (fan 2) 0).ok`
 reduces by `decide +kernel` in about 24 s. The full checker rerun after
 this change again gives every count in the table above.
 
+* `Ap.cycEq`: the checker's two-arm diagram `mkDiagram 16 (fan 2) 0` equals
+  an explicit 24×24 literal, by `decide +kernel`. Ten further table facts
+  about that literal are checked the same way (about 40 s in total).
+* `apReal`: for any `Ring true`, the map `apV` sends the 24 diagram vertices
+  to the ring's eight points and eight lines and to the spare point of each
+  ring line, and every geometry distance equals the diagram entry. Ring
+  distances come from `ringCyc`, spare points from `Geometry.triple`, and
+  spare point to line from `lineMin`.
+* `apPossible`: for any ring and any observer point `z`, the checker's
+  `possible` test on the apartment diagram accepts the 16-digit word that
+  `z` reads on `apV`. This is the pairwise compatibility test in the point
+  enumeration, specialized to two real arms.
+
 These lemmas depend only on `propext`, `Classical.choice` and `Quot.sound`.
 Still open for `LocalCertificate`: (1) every observer configuration in a
-geometry produces an enumerated word that passes `possible`, using
-`third_eq`, `treeTest`, `Geometry.four` and the incoming-edge rule
-(`uniqueDown`); (2) a real observer triple survives `prune`, because the five
+geometry produces an enumerated word: each real arm's reading lies in
+`arms`, the descent counts in `visit` hold, and the 37-letter word over five
+arms is reached (the pairwise test is `apPossible`); (2) a real observer triple survives `prune`, because the five
 lines at each point realize an exact cover; (3) the checker's score of a
 surviving triple equals `ps`/`ls` in `Counting.lean` for the weight that the
 table defines; (4) evaluating `run` inside Lean. Kernel reduction of about

@@ -67,6 +67,7 @@ structure Diagram where
   lines : Array Tri
   d : Array (Array Nat)
   ok : Bool
+deriving DecidableEq
 
 def set2 (d : Array (Array Nat)) (i j v : Nat) : Array (Array Nat) :=
   d.modify i (·.set! j v)
