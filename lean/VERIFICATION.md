@@ -28,18 +28,15 @@ a coordinate model. Finiteness is derived (`Layers`), not assumed.
 
 | Step | Declaration | Status |
 | --- | --- | --- |
-| Opposite lines give a seed of three arms with middle tips at mutual distance 6 | `Geometry.construct` | Proved |
-| Counting: point and line score sums, reindexing by the marking bijection, cancellation, anchor mass | `pointSum`, `lineSum`, `cancel`, `blocks`, `impossibleBounds` | Proved |
-| Local score bounds 3,288 and 3,720 imply a seventh point | `force`, `seventhOfCertificate` | Proved, conditional on `LocalCertificate` |
-| A seventh point gives a line at distance 3 from the three middle tips | `centered`, `centerOfCertificate` | Proved (center step proved; overall result conditional on `LocalCertificate`) |
-| `LocalCertificate` (enumeration completeness, pruning soundness, weights, the two score bounds) | none | **Missing** |
-| Nine-tip grid, balanced directions, exclusion of all 19,683 labelled assignments | `Grid` gives sound pruning predicates only | **Missing** |
-| Centered transversals propagate to a full thin suboctagon of order (2,1) | none | **Missing** |
+| Local score certificate | `localCertificate`, `localCertificate_true` | Proved; the two evaluations use `native_decide` |
+| Seventh point and centre line | `seventhPoint` | Proved, compiler trust inherited |
+| Nine-tip grid with a centred transversal | `centredGrid`, `centredGrid_true` | Proved; the 19,683-word exclusion uses `native_decide` |
+| Full thin suboctagon of order (2,1) | `thinOf`, `thinSuboctagon_true` | Proved, compiler trust inherited |
 | De Bruyn's recognition theorem | none | **Missing** (no axiom introduced) |
 
 The strongest statement checked by Lean is therefore: every GO(2,4)
-satisfying `LocalCertificate` has a based seed with a seventh point and a
-centered line. Unrestricted uniqueness is **not** established.
+contains a full suboctagon of order (2,1). Unrestricted uniqueness is
+**not** established. The sections below are in the order the work was done.
 
 ## Independent replays outside Lean
 
@@ -251,5 +248,23 @@ The compiled evaluations live in the library `Final`, which is not
 precompiled. In a precompiled module each closed evaluation ran again every
 time the module was loaded.
 
-Still missing: the thin suboctagon built from a centred transversal, and De
-Bruyn's theorem. Unrestricted uniqueness is **not** established.
+## Item 6: the thin suboctagon
+
+* `GO24/Transversals.lean`: `crossTip` uses the zero sum of the nine tip
+  vectors to show that a centred transversal through a tip forces the other
+  transversal through it to be centred. `allCentred` spreads this to all six.
+* `GO24/Thin.lean`: `confExists` completes the grid to 75 labelled vertices
+  (45 points, 30 lines). `Conf.dist` shows that all 5,625 distances are
+  forced, by a certified 16-cycle through each pair (`GO24/ThinData.lean`,
+  untrusted data checked by the kernel).
+* `ThinSub G S` is the definition of a full suboctagon of order (2,1): `S`
+  contains every point of its lines, has exactly two of its lines through each
+  of its points, contains a geodesic step between any two of its vertices (so
+  its own distances are those of `G`), and contains an opposite pair.
+* `thinOf`: a centred grid gives such an `S`. Kernel only.
+* `thinSuboctagon_true` (`Final/Local.lean`): every GO(2,4) contains one.
+  Axioms: the standard three and `Lean.ofReduceBool`.
+
+Still missing: De Bruyn's theorem, that a GO(2,4) with a full suboctagon of
+order (2,1) is the Ree–Tits octagon. No axiom stands in for it.
+Unrestricted uniqueness is **not** established.

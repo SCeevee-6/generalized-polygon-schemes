@@ -16,3 +16,5 @@ import GO24.Directions
 import GO24.Net
 import GO24.NetSound
 import GO24.SeedSound
+import GO24.Transversals
+import GO24.Thin
